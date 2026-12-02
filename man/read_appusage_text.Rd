@@ -17,14 +17,14 @@ read_appusage_text(x, input = c("file", "text", "lines"), encoding = "auto")
 A lightweight \code{appusage_text} list.
 }
 \description{
-Module 1 convenience wrapper for raw APP Usage text input. It keeps only the
+Convenience wrapper for raw APP Usage text input. It keeps only the
 normalized line vector plus lightweight source metadata, so the result can be
 passed directly to \code{run_first_level_appusage()}.
 }
 \details{
 The result contains \code{lines}, source basename/path, requested encoding,
-line count and read warnings. Passing it to the first-level wrapper keeps
-source identity while reusing the decoded text.
+line count, and read warnings. Passing it to \code{\link[=run_first_level_appusage]{run_first_level_appusage()}}
+preserves source identity while reusing the decoded text.
 }
 \examples{
 data(appusage_demo)

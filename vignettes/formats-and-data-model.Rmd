@@ -13,8 +13,8 @@ library(appusageR)
 data(appusage_demo)
 ```
 
-Use the same sources to compare native formats with standardized tables. Content
-selects the parser; filenames provide source identity.
+Use the same sources to compare native formats with standardized tables. File
+content selects the parser, while filenames provide source identity.
 
 ```{r formats}
 folder <- system.file("extdata", "synth", package = "appusageR", mustWork = TRUE)
@@ -35,12 +35,13 @@ for (i in seq_along(cases)) {
 }
 ```
 
-`line` supplies intervals; `meta` supplies Table 1 summaries and Table 2 events;
-`day` and `app` supply daily values. The current second-level defaults reconstruct
-pure-meta episodes and retain summary-derived daily totals. Event rows, intervals
-and daily aggregates represent the same use at different grains: do not add their
-durations together. Day-format `ALL` totals remain as source rows and are excluded
-when summing individual apps. App-format totals cover the exported apps.
+`line` supplies intervals, `meta` supplies Table 1 summaries and Table 2 events,
+and `day` and `app` supply daily values. By default, second-level processing
+reconstructs pure-`meta` episodes and retains summary-derived daily totals.
+Event rows, intervals, and daily aggregates represent the same use at different
+grains, so do not add their durations together. In `day` exports, `ALL` summary
+rows remain in the daily table as source rows and are excluded when summing
+individual apps. `app`-format totals cover only the exported apps.
 
 ## Mixed content: default, explicit and legacy selection
 
@@ -61,11 +62,12 @@ stopifnot(identical(names(explicit_line$data), "line"),
 ```
 
 Automatic mixed parsing preserves both components: standardized events come from
-Table 2, while intervals and daily totals come from line. Explicit `type = "line"`
-or `"meta"` selects just that component. Legacy mode applies the historical
-single-component choice; it chooses meta in this file. Old saved configurations
-with expanded defaults use that compatibility mode. A newly constructed
-`appusage_config()` records which meta options were explicitly requested.
+Table 2, while intervals and daily totals come from `line`. Explicit `type = "line"`
+or `"meta"` selects only that component. Legacy mode applies the historical
+single-component rule, which selects `meta` for this file. Legacy saved
+configurations with expanded defaults preserve that compatibility mode, whereas a
+newly constructed `appusage_config()` records which meta options were explicitly
+requested.
 
 ```{r explicit-meta-options}
 compatible <- run_second_level_appusage(mixed, reconstruct_meta = FALSE)
@@ -79,15 +81,15 @@ meta_only <- run_second_level_appusage(explicit_meta, reconstruct_meta = TRUE,
 stopifnot(nrow(meta_only$data$episode) == 14L)
 ```
 
-Explicit reconstruction of a mixed source conflicts with its native line
-intervals. Select meta first when reconstruction is the intended analysis.
+Explicit reconstruction of a mixed source conflicts with its native `line`
+intervals. Select `meta` first when reconstruction is the intended analysis.
 `?appusage_configuration` documents the argument-origin rules and the
 `summary`, `episodes`, and `both` daily choices.
 
-## Units, row order and tail configuration
+## Units, row order, and tail configuration
 
-The faithful Table 2 retains event order and the source configuration tail.
-Inspect these fields before interpreting event-to-episode reconstruction.
+Table 2 preserves the original event order and the trailing source configuration
+string. Inspect these fields before interpreting event-to-episode reconstruction.
 
 ```{r event-contract}
 events <- mixed$data$meta_events
@@ -107,8 +109,9 @@ stopifnot(inherits(line$daily$date, "Date"), is.numeric(line$daily$duration_ms),
 line$daily[, c("date", "package_name", "duration_ms")]
 ```
 
-Numeric `*_ms` columns retain milliseconds. Datetimes retain their timezone;
-calendar dates are `Date`. A typed empty event table in a line export means the
-format supplies no event grain. It does not mean the person had zero events.
+Numeric `*_ms` columns retain milliseconds. Datetimes retain their timezone, and
+calendar dates are `Date` values. A typed empty event table in a `line` export
+means the format does not provide event-level data—not that the participant
+had zero events.
 
 Next: [QC, blank days and overlap](day-and-overlap-audits.html).

@@ -32,14 +32,15 @@ stopifnot(identical(classified$daily$duration_ms, record$daily$duration_ms))
 ```
 
 The public dictionary contains five character columns. Its `Others / Unclassified`
-rows are provisional classifications; a dictionary match to that pair is not a
-functional label or evidence of low usage. A runtime residual assigned by a
-measured priority profile has a separate disposition.
+rows are provisional classifications: matching that pair does not represent a
+functional label or evidence of low usage. By contrast, a runtime residual
+assigned through a measured priority profile carries its own disposition.
 
-## Resolve candidates within the package
+## Resolve candidates within a package
 
-Use two different label candidates for the same fictional Reader package, plus a
-unique Music candidate. The extra names below are deliberate teaching aliases.
+Use two different label candidates for the same fictional Reader package, along
+with a unique Music candidate. The extra names below serve as deliberate
+teaching aliases.
 
 ```{r conflicts}
 conflicting <- rbind(dictionary[1:2, ], data.frame(
@@ -60,11 +61,12 @@ stopifnot(decisions$app_category_match_method[1L] == "app_uuid_name",
           isTRUE(decisions$app_category_name_disagreement[3L]))
 ```
 
-The exact Reader name resolves the first row inside its APK candidates. The
-unlisted alias leaves two different category pairs and remains pending. The Music
-APK wins over a conflicting Reader name and records that disagreement. Duplicate
-dictionary rows with identical L1/L2 labels agree; they are not category conflicts.
-Conflicts never become automatic `Others / Unclassified`.
+The exact Reader name resolves the first row among its APK candidates. The
+unlisted alias leaves two conflicting category pairs and remains pending. For
+the third row, the Music APK takes precedence over a conflicting Reader name
+and records that disagreement. Duplicate dictionary rows with identical L1/L2
+labels agree and do not create conflicts, and unresolved conflicts are never
+converted into automatic `Others / Unclassified` assignments.
 
 ## Profile unknown apps with an explicit denominator
 
@@ -85,15 +87,16 @@ table(profiled$daily$app_category_disposition)
 ```
 
 Music contributes 20 of the 30 recorded minutes per day. Its maximum primary-file
-share is 2/3; it occurs with positive foreground use in 1 of 1 eligible people.
-The default **share >= 5% OR prevalence >= 1%** rule puts it in priority review.
-These are dictionary-maintenance thresholds. They do not change QC or sample
-eligibility. Population prevalence counts people, not files, and repeated waves
-contribute each person's maximum primary-file share. `extract_uncoded_apps()`
-uses one duration source rather than adding event, episode and daily views.
+share is 2/3, and it occurs with positive foreground use in 1 of 1 eligible
+participants. Under the default **share >= 5% OR prevalence >= 1%** rule, it is
+flagged for priority review. These thresholds govern dictionary maintenance only
+and do not affect QC or sample eligibility. Population prevalence counts
+participants rather than files, and repeated waves contribute each participant's
+maximum primary-file share. `extract_uncoded_apps()` evaluates one duration
+source rather than summing event, episode, and daily views.
 
-If the same source is an alternate file rather than a selected primary, its
-identity is retained but it cannot supply the primary-use denominator:
+If the same source is an alternate file rather than a selected primary file, its
+identity is retained, but it cannot contribute to the primary-use denominator:
 
 ```{r insufficient}
 alternate <- sources
@@ -104,11 +107,12 @@ pending$apps[, c("app_key", "n_people_denominator", "disposition")]
 stopifnot(all(pending$apps$n_people_denominator == 0L))
 ```
 
-Missing measurements and alternate-only identities are statistical insufficiency,
-not measured zero use. Automatic residuals require adequate measurements below
-both thresholds. In this one-person example every positively observed unknown app
-has 100% prevalence, so no automatic residual is expected. To inspect a provisional
-dictionary residual without changing the priority rule, use an explicit teaching
+Missing measurements and alternate-only identities represent insufficient
+measurement data, not observed zero use. Automatic residual assignment requires
+adequate measurements that fall below both thresholds. In this
+single-participant example, every positively observed unknown app has 100%
+prevalence, so no automatic residual is assigned. To inspect a provisional
+dictionary residual without altering the priority rule, use an explicit teaching
 row:
 
 ```{r residual}
@@ -122,11 +126,11 @@ data.frame(measure = c("functional dictionary rows", "provisional dictionary row
 stopifnot(sum(is_residual) == 7L, sum(!is_residual) == 7L)
 ```
 
-Report functional matches, provisional/automatic residuals, priority review,
-conflicts and insufficient statistics separately. Keep the denominator explicit:
-the table above counts 14 daily rows, whereas the profile counts two app identities
-and one person. Author-approved additions belong in a versioned dictionary; a
-later update can replace residual labels.
+Report functional matches, provisional or automatic residuals, priority review,
+conflicts, and insufficient measurement data separately. Keep the denominator
+explicit: the table above counts 14 daily rows, whereas the profile counts two
+app identities and one participant. Approved additions belong in a versioned
+dictionary, and a subsequent update can replace provisional residual labels.
 
 ## First-time classification and independent cache updates
 
@@ -174,11 +178,11 @@ for (i in seq_along(before)) {
 updated[, c("action", "status")]
 ```
 
-The independent update uses existing paired proc-2 RDA/JSON files. Original
-scientific columns and QC remain unchanged; a repeated identical category update
-reuses the intact pair. For flat copied caches, supply an explicit RDA/JSON
-manifest to `update_app_categories_cache()`. This updates annotations without
-selecting questionnaire relationships.
+The independent update uses existing paired `proc-2` RDA/JSON files. Original
+scientific columns and QC remain unchanged, and a repeated identical category
+update reuses the intact pair. For flat copied caches, supply an explicit
+RDA/JSON manifest to `update_app_categories_cache()`, which updates annotations
+without selecting questionnaire relationships.
 
 ```{r cleanup}
 unlink(work, recursive = TRUE)

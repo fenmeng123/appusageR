@@ -43,7 +43,7 @@ export or meta events.}
 }
 \value{
 A list with the daily calendar and reasons, original block facts,
-window source, numerator, actual denominator and mean in milliseconds.
+window source, numerator, actual denominator, and mean in milliseconds.
 }
 \description{
 Audits one source/component. A calendar day refers to the original dated table

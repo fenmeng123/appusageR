@@ -311,30 +311,32 @@ build_appusage_project_manifest <- function(project_dir,
 #'   ...
 #' )
 #' @details
-#' In raw-root mode the string ProjectID selects its source folder and
+#' In raw-root mode, the string ProjectID selects its source folder and
 #' questionnaire workbook. Results include the source `manifest`, `first_level`,
-#' `second_level`, `qc`, `matched_self_report` and output `project_dir`. All
+#' `second_level`, `qc`, `matched_self_report`, and output `project_dir`. All
 #' questionnaire rows survive, including unmatched rows. The input `project_dir`
 #' argument names a raw folder; this differs from the exact output directory
-#' accepted by [run_appusage_workflow()]. Resume with the same input selectors
-#' and `output_root`. The example is bounded to one source;
-#' `demo("synthetic-project", package = "appusageR")` processes all 15.
+#' accepted by [run_appusage_workflow()]. Resume using the same input selectors
+#' and `output_root`. The example processes one source and reads the first two
+#' survey rows. For all 15 sources and 17 rows, run
+#' `demo("synthetic-project", package = "appusageR")`.
 #' @seealso [appusage_demo], [appusage_synthetic_project]
 #' @examples
 #' local({
 #'   folder <- system.file("extdata", "synth", package = "appusageR", mustWork = TRUE)
 #'   output <- tempfile("appusage-project-example-")
 #'   on.exit(unlink(output, recursive = TRUE))
-#'   # Process one source and retain all 17 survey rows.
+#'   # The first two survey rows name different uploads; only one is processed.
 #'   result <- run_appusage_project_workflow(
 #'     raw_data_root = folder, project_id = "009", output_root = output,
-#'     self_report_sheet = "Survey", sequence_col = "sequence_id",
+#'     self_report_sheet = "Survey", self_report_n_max = 2L, sequence_col = "sequence_id",
 #'     upload_col = "upload", submit_time_col = "submitted_at", max_files = 1L,
 #'     parallel = FALSE, n_cores = 1L, progress = FALSE, strict = TRUE)
-#'   result$qc[, c("participant_id", "qc_status", "pass_qc")]
+#'   print(result$qc[, c("participant_id", "qc_status", "pass_qc")])
 #'   linked <- result$matched_self_report
-#'   stopifnot(nrow(linked) == 17L, sum(linked$moSens_match_status == "matched") == 1L)
-#'   table(linked$moSens_match_status)
+#'   stopifnot(nrow(result$qc) == 1L, nrow(linked) == 2L,
+#'             sum(linked$moSens_match_status == "matched") == 1L)
+#'   linked[, c("survey_id", "moSens_match_status")]
 #' })
 #' @export
 run_appusage_project_workflow <- function(project_dir = NULL, output_root,
@@ -403,7 +405,7 @@ run_appusage_project_workflow <- function(project_dir = NULL, output_root,
     output_style = resolved$output_style
   )
   # Overwrite selected artifacts through their writers; never delete an entire
-  # study directory which can contain unrelated sources and questionnaire data.
+  # study directory, which can contain unrelated sources and questionnaire data.
 
   manifest <- build_appusage_project_manifest(project_dir, self_report_file)
   appusage_resume_index_load(project$project_root, runtime_context)
@@ -1337,6 +1339,11 @@ appusage_second_level_worker_decision <- function(parallel, n_cores) {
   } else {
     "requested_workers"
   }
+  check_limit <- appusage_check_worker_limit()
+  if (selected > check_limit) {
+    selected <- check_limit
+    reason <- "r_check_limit_cores"
+  }
   list(
     requested_workers = requested,
     available_logical_cores = available,
@@ -1714,7 +1721,7 @@ appusage_prepare_workflow_resume <- function(project, config, resume, overwrite)
     cli::cli_abort("Existing workflow configuration is incompatible for field(s): {paste(incompatible, collapse = ', ')}. Use `overwrite = TRUE` to recreate the selected output study folder.")
   }
   # Source-level executors validate the selected inputs and effective settings.
-  # A summary (or one existing RDA) cannot certify an entire project complete.
+  # A summary (or one existing RDA) cannot certify that an entire project is complete.
   use_existing <- FALSE
   use_existing_first <- FALSE
   if (dir.exists(project$project_root) && !isTRUE(resume) && !isTRUE(use_existing)) {

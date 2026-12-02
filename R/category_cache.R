@@ -69,7 +69,7 @@ update_app_categories_cache <- function(manifest, dictionary = NULL,
   cluster <- NULL
   on.exit(if (!is.null(cluster)) appusage_stop_cluster_safely(cluster), add = TRUE)
   start_cluster <- function(n) {
-    cl <- parallel::makePSOCKcluster(n)
+    cl <- appusage_make_local_cluster(n)
     ok <- FALSE
     on.exit(if (!ok) appusage_stop_cluster_safely(cl), add = TRUE)
     package_root <- getNamespaceInfo(asNamespace("appusageR"), "path")

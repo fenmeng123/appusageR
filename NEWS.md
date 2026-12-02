@@ -1,26 +1,31 @@
 # appusageR 0.3.12 (2026-11-16)
 
+- Automatic project and workflow identifiers preserve the user's random-number
+  sequence. File processing respects the two-worker limit during R package
+  checks. The synthetic project demo displays QC and survey links and removes
+  its temporary project on exit.
+
 - Serial file processing omits host-memory subprocesses that cannot change its
   one-worker selection, recording the measurement as not requested. Parallel
   decisions continue to measure available memory and apply the existing caps.
 
-- Calendar-date conversion consistently maps nonfinite Date, POSIXct, POSIXlt
-  and millisecond inputs to missing dates across R versions. Finite timestamp
-  conversion and scientific rules are unchanged.
+- Calendar-date conversion consistently maps non-finite `Date`, `POSIXct`,
+  `POSIXlt`, and millisecond inputs to missing dates across R versions. Finite
+  timestamp conversion and scientific rules are unchanged.
 
 - Collection resume accepts all-failure summaries whose missing cache paths are
   read from CSV as logical values. Complete diagnosed failures are reused with
   their source-issue counts; existing scientific-artifact protections remain.
 
-- Expand documentation with a shared fictional project and the portable
-  `appusage_demo` dataset. All 61 public functions have runnable examples;
+- Expanded documentation with a shared fictional project and the portable
+  `appusage_demo` dataset. All 61 public functions now have runnable examples;
   `appusage_configuration` documents 46 workflow settings and five category
   policy arguments. Teaching examples use temporary caches and one worker.
   Package-level help and six runnable task tutorials connect these examples,
-  including category conflicts, paired-cache repair, an all-failure project
+  covering category conflicts, paired-cache repair, an all-failure project,
   and questionnaire relationships.
 
-- Retain scientific output schema 0.3.5 and manual dictionary 2.0.0.
+- Retained scientific output schema 0.3.5 and manual dictionary 2.0.0.
 
 # appusageR 0.3.11
 
@@ -79,16 +84,17 @@
 
 - Update the independently versioned dictionary to v261019 (2026-10-19), keeping
   the package version at 0.3.9. Preserve all 11,849 corrected v261013 rows;
-  append 16,239 alias rows for 14,118 identities, with 1,925 user-approved
+  append 16,239 alias rows for 14,118 identities, with 1,925 maintainer-approved
   high/medium functional labels and 12,193 provisional Others / Unclassified
   identities. Keep the original five public columns and GPL-3 attribution.
 - Complete optional categories with bundled v261013 data, APK-first matching and
   exact name disambiguation restricted to conflicting APK candidates. Preserve
   unresolved conflicts and record package/name disagreement without overriding APK.
-- Add explicit-person unknown-app profiles: maximum primary-file foreground share
-  and positive-foreground person prevalence; 5% OR 1% triggers manual review.
-  Measured low-priority unknowns can receive operational Others / Unclassified;
-  these are not additions to the manual 14/31 functional taxonomy.
+- Add participant-level unknown-app profiles: maximum primary-file foreground
+  share and positive-foreground participant prevalence; 5% OR 1% triggers manual
+  review. Measured low-priority unknowns can receive operational Others /
+  Unclassified assignments; these are not additions to the manual 14/31
+  functional taxonomy.
 - Add transactional category-only updates for project caches and flat copied
   RDA/JSON pairs, integrity-checked reuse, bounded checkpoints and worker fallback.
 - Distinguish matched, residual, pending, missing-metric and non-app dispositions.
@@ -175,9 +181,10 @@ Development and performance acceptance completed on 2026-10-06.
   candidate. OS file-cache conditions were uncontrolled. Index construction
   was included in fresh runs; missing-index fallback was not timed separately
   on the large project.
-- Accept 59 changes in implementation traceback text following direct user
-  review on 2026-10-05. Preserve the original comparison evidence and retain
-  scientific, QC, identity, content-integrity and recovery validation.
+- Accepted 59 changes in implementation traceback text following direct
+  maintainer review on 2026-10-05. Preserve the original comparison evidence
+  and retain scientific, QC, identity, content-integrity, and recovery
+  validation.
 - Consolidate the repository overview into a directly maintained `README.md`,
   with an architecture diagram and module API summaries. Keep `README.Rmd`
   and development/monitoring/acceptance tools local and excluded from Git and
@@ -205,9 +212,9 @@ Development and performance acceptance completed on 2026-10-06.
   R 4.5.3 validation: 1809 passing assertions and package check 0/0/0. One
   isolated 559-source project completed with 500 successes through QC and 59
   explained input failures; all 1000 RDA/1059 JSON artifacts, questionnaire
-  exports and unchanged/targeted recovery audits passed. The user accepted 0.3.6
-  on 2026-10-03 and authorized Git commit/push. Broader migration and tagged or
-  package publication remain separate decisions.
+  exports, and unchanged/targeted recovery audits passed. The maintainer
+  accepted 0.3.6 on 2026-10-03 and authorized Git commit/push. Broader
+  migration and tagged or package publication remain separate decisions.
 
 # appusageR 0.3.5 (2026-10-03)
 
@@ -229,8 +236,8 @@ Development and performance acceptance completed on 2026-10-06.
 - Include the new parsing, time, interval and text helpers in implementation
   fingerprints. Public API signatures and output schema 0.3.4 remain unchanged.
 
-Performance was accepted by the user on 2026-10-03 after all 15 latest-version
-benchmark runs succeeded. R 4.5.3 package check completed with 0 errors,
+Performance was accepted by the maintainer on 2026-10-03 after all 15
+latest-version benchmark runs succeeded. R 4.5.3 package check completed with 0 errors,
 0 warnings and 0 notes. Four existing old-output comparisons (40 artifacts)
 and repeated latest-output comparisons (100 artifacts) passed. The cancelled
 raw05 old run leaves an explicit old/new equivalence gap. Historical-output

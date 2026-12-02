@@ -136,30 +136,32 @@ project folder and paired Wenjuanxing Excel file from a raw-data root and
 write a matched self-report Excel file.
 }
 \details{
-In raw-root mode the string ProjectID selects its source folder and
+In raw-root mode, the string ProjectID selects its source folder and
 questionnaire workbook. Results include the source \code{manifest}, \code{first_level},
-\code{second_level}, \code{qc}, \code{matched_self_report} and output \code{project_dir}. All
+\code{second_level}, \code{qc}, \code{matched_self_report}, and output \code{project_dir}. All
 questionnaire rows survive, including unmatched rows. The input \code{project_dir}
 argument names a raw folder; this differs from the exact output directory
-accepted by \code{\link[=run_appusage_workflow]{run_appusage_workflow()}}. Resume with the same input selectors
-and \code{output_root}. The example is bounded to one source;
-\code{demo("synthetic-project", package = "appusageR")} processes all 15.
+accepted by \code{\link[=run_appusage_workflow]{run_appusage_workflow()}}. Resume using the same input selectors
+and \code{output_root}. The example processes one source and reads the first two
+survey rows. For all 15 sources and 17 rows, run
+\code{demo("synthetic-project", package = "appusageR")}.
 }
 \examples{
 local({
   folder <- system.file("extdata", "synth", package = "appusageR", mustWork = TRUE)
   output <- tempfile("appusage-project-example-")
   on.exit(unlink(output, recursive = TRUE))
-  # Process one source and retain all 17 survey rows.
+  # The first two survey rows name different uploads; only one is processed.
   result <- run_appusage_project_workflow(
     raw_data_root = folder, project_id = "009", output_root = output,
-    self_report_sheet = "Survey", sequence_col = "sequence_id",
+    self_report_sheet = "Survey", self_report_n_max = 2L, sequence_col = "sequence_id",
     upload_col = "upload", submit_time_col = "submitted_at", max_files = 1L,
     parallel = FALSE, n_cores = 1L, progress = FALSE, strict = TRUE)
-  result$qc[, c("participant_id", "qc_status", "pass_qc")]
+  print(result$qc[, c("participant_id", "qc_status", "pass_qc")])
   linked <- result$matched_self_report
-  stopifnot(nrow(linked) == 17L, sum(linked$moSens_match_status == "matched") == 1L)
-  table(linked$moSens_match_status)
+  stopifnot(nrow(result$qc) == 1L, nrow(linked) == 2L,
+            sum(linked$moSens_match_status == "matched") == 1L)
+  linked[, c("survey_id", "moSens_match_status")]
 })
 }
 \seealso{

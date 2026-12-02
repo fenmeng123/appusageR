@@ -38,7 +38,7 @@ reason fields, cache-pair state and provenance comparisons.
 }
 \description{
 Builds a metadata-only, one-row-per-source rebuild plan from an existing
-project output. It reads manifests, CSV summaries and JSON metadata, never
+project output. It reads manifests, CSV summaries, and JSON metadata, never
 loads RDA payloads, and never launches preprocessing. Selected second-level
 rows can subsequently be passed to \code{\link[=rerun_second_level_project_subset]{rerun_second_level_project_subset()}} by
 \code{source_record_key}.

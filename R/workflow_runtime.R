@@ -1,4 +1,4 @@
-# Fixed business stages. This describes execution; it does not alter science.
+# Fixed workflow stages. This describes execution; it does not alter science.
 appusage_stage_registry <- function() {
   data.frame(stage = c("parse", "research_data", "qc", "category", "matching", "summary"),
     scope = c(rep("source", 4L), rep("project", 2L)),

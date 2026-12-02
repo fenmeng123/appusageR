@@ -1,4 +1,4 @@
-# Count nonblank rows inside a native block. A standalone streaming section
+# Count non-blank rows inside a native block. A standalone streaming section
 # heading in the date column of a line table has no application payload.
 appusage_day_candidate_count <- function(mat, block, component, header) {
   rows <- rows_for_block(mat, block)
@@ -60,7 +60,7 @@ appusage_coverage_facts <- function(context) {
 
 appusage_failed_coverage <- function(context) {
   # Preflight can reject a file before a parser has visited any table. Only a
-  # bounded heading with no nonblank payload is evidence of an explicit empty.
+  # bounded heading with no non-blank payload is evidence of an explicitly empty day.
   bounds <- appusage_structural_boundaries(context)
   kind <- c(line_header = "line", day_header = "day", app_header = "app",
     meta_table1 = "meta_summary", meta_table2 = "meta_events")
@@ -191,7 +191,7 @@ appusage_day_blocks <- function(metadata) {
 #' @param packages Optional vector of selected package names.
 #' @param exclude_edges Also exclude the first and last recorded dates.
 #' @return A list with the daily calendar and reasons, original block facts,
-#'   window source, numerator, actual denominator and mean in milliseconds.
+#'   window source, numerator, actual denominator, and mean in milliseconds.
 #' @examples
 #' data(appusage_demo)
 #' record <- appusage_demo$records$recorded_blank_absent_days

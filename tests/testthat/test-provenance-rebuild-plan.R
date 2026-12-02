@@ -687,3 +687,12 @@ test_that("explicit plan writing is opt-in and readable", {
   expect_true(file.exists(path))
   expect_equal(nrow(utils::read.csv(path)), nrow(plan))
 })
+
+test_that("automatic identifiers preserve the analysis random-number stream", {
+  withr::local_seed(918L)
+  seed <- .Random.seed
+  ids <- replicate(10L, appusage_new_workflow_run_id())
+  expect_length(unique(ids), 10L)
+  expect_match(generate_project_id(), "^[[:xdigit:]]{4}$")
+  expect_identical(.Random.seed, seed)
+})

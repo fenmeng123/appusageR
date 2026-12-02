@@ -16,8 +16,8 @@ A list of key-value entities plus extension.
 Parse BIDS-like APP Usage output filenames
 }
 \details{
-The result uses filename entity names such as \code{sub}, \code{type}, \code{src} and
-\code{proc}, plus \code{extension}. It parses cache naming syntax; it does not validate
+The result uses filename entity names such as \code{sub}, \code{type}, \code{src}, and
+\code{proc}, plus \code{extension}. It parses cache naming syntax and does not validate
 the associated file or its scientific content. Native TXT names are handled
 by \code{\link[=parse_native_appusage_filename]{parse_native_appusage_filename()}}.
 }

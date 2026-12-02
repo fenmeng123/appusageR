@@ -52,8 +52,8 @@ build_appusage_filename <- function(participant_id, export_type,
 #'
 #' @return A list of key-value entities plus extension.
 #' @details
-#' The result uses filename entity names such as `sub`, `type`, `src` and
-#' `proc`, plus `extension`. It parses cache naming syntax; it does not validate
+#' The result uses filename entity names such as `sub`, `type`, `src`, and
+#' `proc`, plus `extension`. It parses cache naming syntax and does not validate
 #' the associated file or its scientific content. Native TXT names are handled
 #' by [parse_native_appusage_filename()].
 #' @seealso [appusage_demo], [appusage_synthetic_project], [appusage_configuration]
@@ -100,7 +100,7 @@ parse_appusage_filename <- function(filename) {
 #'
 #' @return A list with parsed filename metadata.
 #' @details
-#' The list includes filename type, export timestamp and parse status/warning.
+#' The list includes filename type, export timestamp, and parse status/warning.
 #' Timestamps use the supplied timezone. The helper accepts a native postfix
 #' within a renamed upload; the upload sequence is parsed separately by
 #' [parse_wenjuanxing_upload_filename()].

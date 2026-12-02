@@ -7,23 +7,26 @@ to license this dictionary for public redistribution under GPL-3.
 
 Dictionary copyright holder: Kunru Song.
 Principal compiler: Dr. Kunru Song (Lead).
-Contributing compilers: Miss. Xin Jin (Assist); Mr. Changshu Zhang (Assist).
+Contributing compilers: Miss Xin Jin (Assistant); Mr. Changshu Zhang (Assistant).
 These roles were confirmed by the copyright holder on 2026-10-19. The associated
-manuscript authors listed below are a citation, not an additional copyright claim.
-The GPL-3 terms are unchanged; no additional licensing restrictions apply.
+manuscript authors listed below are cited for scholarly attribution and do not
+represent an additional copyright claim. The GPL-3 terms are unchanged, and no
+additional licensing restrictions apply.
 
 Original source: apptyp_dictionary_v261013.xlsx, Sheet1 (approved 2026-10-12).
 SHA-256: 8c31b300bcff529bdb40935056167f7f6b1a1b68f1b3b9356306d65f80529d21.
 This author-approved update resolves 61 package-key conflicts from v261012.
-The original v261013 is now v1.0.0; its historical suffix is retained in source provenance.
-All 11,849 original rows remain unchanged. The 2.0.0 extension appends saved
-name/alias records for 14,118 app identities. The maintainer's user approved
-726 independently reviewed high-confidence and 1,199 medium-confidence labels;
-the other 12,193 identities receive provisional Others / Unclassified.
-These residuals are not functional findings or new validation evidence.
-The added mappings share GPL-3 redistribution. Dictionary versions are
-independent of the appusageR software version; see DICTIONARY_VERSIONING.md. Evidence and usage statistics
-are kept outside the public five-column dataset.
+The original v261013 release is now v1.0.0, with its historical suffix retained
+in source provenance. All 11,849 original rows remain unchanged. The 2.0.0
+extension appends name and alias records for 14,118 additional app identities.
+The maintainer approved 726 independently reviewed high-confidence labels and
+1,199 medium-confidence labels; the remaining 12,193 identities receive
+provisional Others / Unclassified assignments. These provisional residuals
+represent pending classifications rather than functional findings or new
+validation evidence. All added mappings are also redistributed under GPL-3.
+Dictionary versions are independent of the appusageR software version (see
+DICTIONARY_VERSIONING.md), and supporting evidence and usage statistics are
+kept outside the public five-column dataset.
 
 Associated working manuscript:
 Zi-liang Wang; Xin Jin; Changshu Zhang; Jin-tao Zhang; Hui Zheng; Qiang Hu;

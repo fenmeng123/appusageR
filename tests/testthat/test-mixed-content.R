@@ -673,7 +673,7 @@ test_that("empty and repeated meta blocks remain distinct at line boundaries", {
   expect_identical(second$data$event$configuration_tail, character())
   expect_identical(second$data$daily$duration_ms, 60000)
 
-  # A repeated Table 1 has no right to read through the following line block.
+  # A repeated Table 1 must not read into the following line block.
   missing <- ",System App,,Main,,bad-ms,,"
   lines <- c(meta[1:2], line, meta[1:3], paste0(meta[4], meta[3]), missing)
   parsed <- parse_meta(lines, input = "lines", strict = TRUE)

@@ -45,17 +45,19 @@ Dates run from 1 to 7 October 2025. Integer-like timestamps and durations in
 \verb{*_ms} columns are numeric milliseconds; datetime columns are \code{POSIXct} and
 calendar dates are \code{Date}. Unavailable grains are typed zero-row tables.
 
-Use one record at a time. Summing all records would combine different sources,
-including two uploads for one identity. Likewise, event/episode/daily are
-different views of use, and \code{ALL} totals in day exports are not extra apps.
-Mixed default episodes and daily totals come from line, with events from meta
-Table 2. App exports describe the recorded application coverage.
+Use one record at a time. Summing across all records would combine distinct
+sources, including two uploads for the same identity. Likewise, \code{event},
+\code{episode}, and \code{daily} are different views of use, and \code{ALL} totals in \code{day}
+exports are not extra apps. Mixed default episodes and daily totals come from
+\code{line}, with events from \code{meta} Table 2. \code{app} exports describe only the
+recorded application coverage.
 
 The object is rebuilt by this installed script:
 \preformatted{examples/rebuild-appusage-demo.R}
-It uses \code{\link[=run_first_level_appusage]{run_first_level_appusage()}} and \code{\link[=run_second_level_appusage]{run_second_level_appusage()}} with defaults
-and the stated timezone. The original TXT/CSV/XLSX files and golden expectations
-are under \code{system.file("extdata", "synth", package = "appusageR")}.
+It uses \code{\link[=run_first_level_appusage]{run_first_level_appusage()}} and \code{\link[=run_second_level_appusage]{run_second_level_appusage()}} with
+defaults and the stated timezone. The original TXT, CSV, and XLSX files and
+expected outputs are under
+\code{system.file("extdata", "synth", package = "appusageR")}.
 See \link{appusage_synthetic_project} for the full scenario guide and project demo.
 }
 \examples{

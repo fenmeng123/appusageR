@@ -9,15 +9,16 @@
 #' @param config An [appusage_config()]. Omit to use the saved configuration.
 #' @param verify One of `"metadata"`, `"content"`, or `"cache_only"`.
 #' @param ids Optional participant IDs for a file vector.
-#' @return An `appusage_plan` with manifest, effective configuration, source-level
-#'   `tasks` and `project_tasks` for matching/summary. Both tables provide stable
-#'   task IDs, action, reason codes, differences and verification scope. Actions
-#'   are `reuse`, `run`, `blocked`, or `disabled`. Print and summary methods use
-#'   only these stored tables; a preview does not authorize stale cache reuse.
+#' @return An `appusage_plan` with `manifest`, effective configuration,
+#'   source-level `tasks`, and `project_tasks` for matching and summary. Both
+#'   tables provide stable task IDs, actions, reason codes, differences, and
+#'   verification scope. Actions are `reuse`, `run`, `blocked`, or `disabled`.
+#'   Print and summary methods use only these stored tables; a preview does not
+#'   authorize stale cache reuse.
 #' @details
 #' A new project plans parsing and downstream work. An existing project can
-#' use its saved manifest/configuration by omitting `x` and `config`. Inspect
-#' `tasks$stage`, `action` and `reason` before execution. Metadata inspection is
+#' use its saved manifest and configuration by omitting `x` and `config`. Inspect
+#' `tasks$stage`, `action`, and `reason` before execution. Metadata inspection is
 #' a preview; [run_appusage_workflow()] revalidates before using artifacts.
 #' @seealso [appusage_demo], [appusage_synthetic_project]
 #' @examples

@@ -39,8 +39,8 @@ test_that("collection resume retains all-failed, partial-failed and successful d
     expect_true(all(is.na(result$qc$pass_qc[result$qc$qc_status == "not_run"])))
     expect_true(validate_appusage_project(registry$output_dir[i], verify = "content")$complete)
   }
-  # CSV inference makes a wholly missing path column logical. Keep that real
-  # representation in this public-entry regression rather than coercing input.
+  # CSV type inference parses an all-missing path column as logical. Keep that
+  # representation in this public-entry regression test rather than coercing input.
   first <- appusage_read_summary_csv(file.path(registry$output_dir[1L],
     "analytic_summary_table_proclevel-1.csv"))
   expect_type(first$data_file, "logical")
@@ -51,7 +51,7 @@ test_that("collection resume retains all-failed, partial-failed and successful d
     tools::md5sum(paths)
   }
   before <- snapshot()
-  # No pipeline stage, including parsing, scientific processing, QC or matching,
+  # No pipeline stage, including parsing, scientific processing, QC, or matching,
   # should be entered by either unchanged recovery call.
   local_mocked_bindings(appusage_execute_pipeline = function(...) stop("unexpected pipeline execution"))
   for (read_only in c(FALSE, TRUE)) {

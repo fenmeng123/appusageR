@@ -1,7 +1,7 @@
 #' Preview targeted APP Usage cache rebuild actions
 #'
 #' Builds a metadata-only, one-row-per-source rebuild plan from an existing
-#' project output. It reads manifests, CSV summaries and JSON metadata, never
+#' project output. It reads manifests, CSV summaries, and JSON metadata, never
 #' loads RDA payloads, and never launches preprocessing. Selected second-level
 #' rows can subsequently be passed to [rerun_second_level_project_subset()] by
 #' `source_record_key`.

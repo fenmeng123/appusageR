@@ -6,7 +6,7 @@ appusage_new_workflow_run_id <- function() {
   seed <- appusage_text_paste(
     format(Sys.time(), "%Y%m%dT%H%M%OS6"),
     Sys.getpid(),
-    sprintf("%08x", sample.int(.Machine$integer.max, 1L)),
+    basename(tempfile("")),
     sep = "-"
   )
   appusage_text_paste0("run-", appusage_text_gsub("[^A-Za-z0-9-]", "", seed))

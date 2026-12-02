@@ -56,8 +56,9 @@ a backward clock with only one date remains undetermined. Ambiguous or
 nonexistent local minutes have no unique endpoint.}
 }
 \value{
-Selection and exclusions, five pair types by date and package relation,
-daily and total timeline measures (ms), and the optional strategy view.
+A named list with per-row selection and exclusion reasons, daily and
+total timeline measures in milliseconds, counts for five interval pair types
+by date and package relation, and the optional strategy-specific \code{view}.
 }
 \description{
 Positive half-open intervals are split at local midnight. Counts describe

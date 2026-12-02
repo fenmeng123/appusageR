@@ -13,9 +13,9 @@ assess_appusage_qc(
 )
 }
 \arguments{
-\item{data}{A research data list with event, episode and daily tables.}
+\item{data}{A research data list with \code{event}, \code{episode}, and \code{daily} tables.}
 
-\item{metadata}{Optional source/processing metadata used by source QC.}
+\item{metadata}{Optional source and processing metadata used by source QC.}
 
 \item{participant_id}{Source owner used for coverage diagnostics.}
 
@@ -24,19 +24,19 @@ assess_appusage_qc(
 \item{include_collection_app}{Whether coverage includes the collection app.}
 }
 \value{
-A complete QC result list, including counts, anomalies and eligibility.
+A complete QC result list, including counts, anomalies, and eligibility.
 }
 \description{
-Runs the same anomaly, source and daily coverage checks as inline/file QC.
-Unlike the legacy coverage-only \code{\link[=run_qc_appusage]{run_qc_appusage()}} in-memory mode, this
-function returns the complete result used in proc-2 metadata.
+Runs the same anomaly, source, and daily coverage checks as inline and file
+QC. Unlike the legacy coverage-only \code{\link[=run_qc_appusage]{run_qc_appusage()}} in-memory mode, this
+function returns the complete result used in \code{proc-2} metadata.
 }
 \details{
-Returns execution \code{qc_status}, row \code{counts}, \code{anomaly_qc} diagnostics
+Returns execution \code{qc_status}, row \code{counts}, \code{anomaly_qc} diagnostics,
 and \code{qc} with coverage and \verb{analysis_eligible_*} flags. Pass retained source
 metadata separately: a wrapper supplies its data, but does not automatically
-supply its metadata argument. QC evaluates and reports; it does not delete
-input rows or write files. Missing source metadata limits source-context checks.
+supply its metadata argument. QC evaluates and reports without deleting
+input rows or writing files. Missing source metadata limits source-context checks.
 }
 \examples{
 data(appusage_demo)

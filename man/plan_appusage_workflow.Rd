@@ -25,11 +25,12 @@ plan_appusage_workflow(
 \item{ids}{Optional participant IDs for a file vector.}
 }
 \value{
-An \code{appusage_plan} with manifest, effective configuration, source-level
-\code{tasks} and \code{project_tasks} for matching/summary. Both tables provide stable
-task IDs, action, reason codes, differences and verification scope. Actions
-are \code{reuse}, \code{run}, \code{blocked}, or \code{disabled}. Print and summary methods use
-only these stored tables; a preview does not authorize stale cache reuse.
+An \code{appusage_plan} with \code{manifest}, effective configuration,
+source-level \code{tasks}, and \code{project_tasks} for matching and summary. Both
+tables provide stable task IDs, actions, reason codes, differences, and
+verification scope. Actions are \code{reuse}, \code{run}, \code{blocked}, or \code{disabled}.
+Print and summary methods use only these stored tables; a preview does not
+authorize stale cache reuse.
 }
 \description{
 The default preview reads summaries and JSON metadata only. It does not
@@ -38,8 +39,8 @@ source bytes and artifact checksums. Execution always revalidates a plan.
 }
 \details{
 A new project plans parsing and downstream work. An existing project can
-use its saved manifest/configuration by omitting \code{x} and \code{config}. Inspect
-\code{tasks$stage}, \code{action} and \code{reason} before execution. Metadata inspection is
+use its saved manifest and configuration by omitting \code{x} and \code{config}. Inspect
+\code{tasks$stage}, \code{action}, and \code{reason} before execution. Metadata inspection is
 a preview; \code{\link[=run_appusage_workflow]{run_appusage_workflow()}} revalidates before using artifacts.
 }
 \examples{

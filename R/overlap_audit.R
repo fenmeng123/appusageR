@@ -12,7 +12,7 @@ appusage_geometry_counts <- function(a, b) {
   counts[1] <- pairs(frequency)
   counts[2] <- pairs(rle(a)$lengths) - counts[1]
   counts[3] <- pairs(tabulate(match(b, unique(b)))) - counts[1]
-  # Within each equal-start group ends are ascending, so a strict end
+  # Within each equal-start group, ends are ascending, so a strict end
   # inversion always has a strictly earlier start. Compress duplicate keys.
   ends <- b[run]
   if (is.unsorted(ends)) {
@@ -190,8 +190,9 @@ appusage_map_intervals <- function(x, columns, tz) {
 #'   unknown precision is recorded as unevaluated.
 #' @param tz IANA time zone for midnight boundaries; defaults to paired metadata,
 #'   then to the package time zone.
-#' @return Selection and exclusions, five pair types by date and package relation,
-#'   daily and total timeline measures (ms), and the optional strategy view.
+#' @return A named list with per-row selection and exclusion reasons, daily and
+#'   total timeline measures in milliseconds, counts for five interval pair types
+#'   by date and package relation, and the optional strategy-specific `view`.
 #' @examples
 #' data(appusage_demo)
 #' record <- appusage_demo$records$overlapping_intervals

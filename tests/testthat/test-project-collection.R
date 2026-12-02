@@ -358,7 +358,7 @@ test_that("a missing compatible first summary rebuilds only its projection", {
   withr::local_options(appusageR.diagnostics = TRUE)
   result <- run_appusage_projects(f$registry, f$batch, f$config, workers = 1)
   expect_identical(result$projects$status, "completed")
-  # The existing recovery contract reconstructs business fields from metadata;
+  # The existing recovery contract reconstructs core summary fields from metadata;
   # historical worker/timing columns are not stored in every source JSON.
   fields <- c("source_file", "participant_id", "detected_type", "status",
     "source_record_key", "source_fingerprint", "metadata_file", "data_file")

@@ -48,13 +48,13 @@ Defaults to \code{strict} for compatibility with the original single-source API.
 An \code{appusage_first_level} list with parsed data and metadata.
 }
 \description{
-Module 2 wrapper around content detection and the faithful raw parsers. When
-cache writing is requested, it writes the same BIDS-like \code{proc-1} RDA/JSON
-pair used by batch preprocessing.
+Single-source wrapper around content detection and the faithful raw parsers.
+When cache writing is requested, it writes the same BIDS-like \code{proc-1}
+RDA/JSON pair used by batch preprocessing.
 }
 \details{
 Inspect \code{status} before using \code{data}. Successful results contain faithful
-format-specific tables, \code{metadata} and optional cache paths. \code{strict = FALSE}
+format-specific tables, \code{metadata}, and optional cache paths. \code{strict = FALSE}
 returns a failed-source result; \code{parser_strict = TRUE} retains the parser
 quality gate. File names identify the source; content determines its format.
 }

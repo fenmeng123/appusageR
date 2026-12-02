@@ -1,6 +1,6 @@
 #' Inspect project delivery and current cache compatibility
 #'
-#' Checks saved source identities, stage contracts and project projections.
+#' Checks saved source identities, stage contracts, and project projections.
 #' Content verification additionally reads source bytes, checks cache signatures,
 #' and inspects one scientific RDA at a time. Metadata verification leaves
 #' payloads and questionnaire cells unopened. The report is read-only.
@@ -11,8 +11,10 @@
 #' @param verify `"metadata"` for a preview or `"content"` for full checks.
 #' @return An `appusage_delivery` report with `complete`, `status`, verification
 #'   scope, checks, source/project tasks, overview, and suggested recovery calls.
-#'   Diagnosed upstream failures remain in its source denominator. Complete
-#'   delivery can include these failures; metadata previews remain unverified.
+#'   `summary()` returns a named list of status, completeness, verification
+#'   scope, source count, checks, overview, elapsed time, and suggested calls.
+#'   `print()` displays the delivery status and check counts, and returns the
+#'   original report invisibly.
 #' @details
 #' Use `verify = "content"` for a delivery check; the default metadata
 #' preview reports its more limited scope. `complete` refers to the delivery

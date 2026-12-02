@@ -33,6 +33,6 @@ their input invisibly.
 }
 \description{
 These methods use only the object's stored compact tables. They never read
-sources, load scientific payloads or repair outputs. QC execution success,
-coverage screening and grain-specific analysis eligibility are separate.
+sources, load scientific payloads, or repair outputs. QC execution success,
+coverage screening, and grain-specific analysis eligibility are separate.
 }

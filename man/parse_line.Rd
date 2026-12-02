@@ -23,7 +23,7 @@ parse_line(
 
 \item{source_file}{Optional source-file label.}
 
-\item{tz}{Time zone. Reserved for API consistency with later parsers.}
+\item{tz}{Time zone. Reserved for API consistency across parsers.}
 
 \item{encoding}{Source encoding.}
 

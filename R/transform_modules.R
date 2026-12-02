@@ -1,14 +1,15 @@
 #' Standardize faithful APP Usage tables without reconstructing events
 #'
 #' This computational module retains native grains and meta inputs separately.
-#' It does not read/write files, reconstruct episodes, filter apps or perform QC.
+#' It does not read or write files, reconstruct episodes, filter apps, or perform
+#' QC.
 #' @param data Faithful parser output or a proc-1 data list.
 #' @param export_type Optional explicit export type.
 #' @param tz Effective IANA timezone.
 #' @param max_episode_ms,max_daily_app_ms Existing row anomaly thresholds.
 #' @return An `appusage_standardized` list suitable for [build_appusage_daily()].
 #' @details
-#' The return separates `event`, native `episode`, `native_daily` and
+#' The return value separates `event`, native `episode`, `native_daily`, and
 #' `meta_summary_daily`, with capability flags. Use [build_appusage_daily()]
 #' for daily aggregation or [run_second_level_appusage()] for the composed
 #' second-level result.
@@ -130,21 +131,21 @@ appusage_frame_timezone <- function(data, tz) {
 
 #' Evaluate complete APP Usage quality in memory
 #'
-#' Runs the same anomaly, source and daily coverage checks as inline/file QC.
-#' Unlike the legacy coverage-only [run_qc_appusage()] in-memory mode, this
-#' function returns the complete result used in proc-2 metadata.
-#' @param data A research data list with event, episode and daily tables.
-#' @param metadata Optional source/processing metadata used by source QC.
+#' Runs the same anomaly, source, and daily coverage checks as inline and file
+#' QC. Unlike the legacy coverage-only [run_qc_appusage()] in-memory mode, this
+#' function returns the complete result used in `proc-2` metadata.
+#' @param data A research data list with `event`, `episode`, and `daily` tables.
+#' @param metadata Optional source and processing metadata used by source QC.
 #' @param participant_id Source owner used for coverage diagnostics.
 #' @param config QC settings, or a complete [appusage_config()] object.
 #' @param include_collection_app Whether coverage includes the collection app.
-#' @return A complete QC result list, including counts, anomalies and eligibility.
+#' @return A complete QC result list, including counts, anomalies, and eligibility.
 #' @details
-#' Returns execution `qc_status`, row `counts`, `anomaly_qc` diagnostics
+#' Returns execution `qc_status`, row `counts`, `anomaly_qc` diagnostics,
 #' and `qc` with coverage and `analysis_eligible_*` flags. Pass retained source
 #' metadata separately: a wrapper supplies its data, but does not automatically
-#' supply its metadata argument. QC evaluates and reports; it does not delete
-#' input rows or write files. Missing source metadata limits source-context checks.
+#' supply its metadata argument. QC evaluates and reports without deleting
+#' input rows or writing files. Missing source metadata limits source-context checks.
 #' @seealso [appusage_demo], [appusage_synthetic_project]
 #' @examples
 #' data(appusage_demo)

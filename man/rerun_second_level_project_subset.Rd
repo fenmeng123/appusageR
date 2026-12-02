@@ -55,10 +55,11 @@ failures and self-report matching annotations.
 }
 \details{
 The returned list contains \code{selected_first_level}, the rebuilt
-\code{second_level} rows, the full merged \code{summary} and \code{n_selected}. Its defaults
+\code{second_level} rows, the full merged \code{summary}, and \code{n_selected}. Its defaults
 intentionally rebuild selected records (\code{overwrite = TRUE}, \code{resume = FALSE}).
 Use \code{\link[=plan_appusage_project_rebuild]{plan_appusage_project_rebuild()}} to inspect scope first. The example
-selects only the meta source from a two-source temporary teaching cache.
+starts with two first-level records and builds the second-level pair for the
+selected meta source.
 }
 \examples{
 local({
@@ -69,14 +70,12 @@ local({
   path <- file.path(folder, appusage_demo$sources$source_relpath[1:2])
   first <- read_appusage_batch(path, project_dir = output,
     parallel = FALSE, n_cores = 1L, progress = FALSE, strict = TRUE)
-  second <- write_second_level_batch(first,
-    parallel = FALSE, n_cores = 1L, progress = FALSE)
-
   rerun <- rerun_second_level_project_subset(output,
     filter = list(detected_type = "meta"), parallel = FALSE, n_cores = 1L,
     progress = FALSE)
-  stopifnot(rerun$n_selected == 1L, nrow(rerun$summary) == 2L,
-            all(rerun$selected_first_level$detected_type == "meta"))
+  stopifnot(nrow(first) == 2L, rerun$n_selected == 1L,
+            identical(rerun$selected_first_level$detected_type, "meta"),
+            file.exists(rerun$second_level$second_level_data_file[[1L]]))
   rerun$summary[, c("participant_id", "second_level_status")]
 })
 }

@@ -46,8 +46,10 @@ Missing or damaged artifacts can still be repaired by the existing workflow.}
 }
 \value{
 An \code{appusage_projects} object with project statuses, validation and
-workflow times, paths, and compact stage records. Reordered calls revalidate
-evidence and preserve previously checkpointed, unselected projects.
+workflow times, paths, and compact stage records. \code{summary()} returns a
+named list containing the project table, stage records, file worker count,
+and project parallelism setting. \code{print()} displays the project statuses
+and returns the original object invisibly.
 }
 \description{
 Each project uses the existing workflow and per-source cache contracts.
@@ -57,11 +59,12 @@ contain compact project status and paths, never scientific payloads.
 }
 \details{
 Use exact output directories in the registry; \code{batch_dir} must be separate
-from every raw/output directory. Registry rows are serial and \code{workers}
-controls file processing within each project. Inspect \code{projects$status},
-\code{action} and delivery results before resuming. The bounded example selects
-one successful source from ProjectID \code{"009"}; additional registry rows use
-the same independently resumable contract.
+from every raw and output directory. Registry rows run serially, and
+\code{workers} controls file processing within each project. Inspect
+\code{projects$status}, \code{action}, and delivery results before resuming. The bounded
+example selects one successful source from ProjectID \code{"009"}; additional
+registry rows use the same independently resumable contract. Reordered calls
+revalidate evidence and preserve previously checkpointed, unselected projects.
 }
 \examples{
 local({

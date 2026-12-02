@@ -97,22 +97,23 @@ appusage_category_manifest <- function(manifest) {
   manifest
 }
 
-#' Profile unknown applications using explicit person and primary-source identities
+#' Profile unknown applications using explicit participant and primary-source identities
 #'
 #' Only saved canonical foreground measurements are used. Repeated observations
-#' use maximum within-person primary-file share; prevalence requires positive
-#' foreground time. Missing measurements are never imputed to zero.
-#' @param manifest Data frame with source_id, person_id, observation_id,
-#'   selected_primary and rda_path (unless data or precomputed tables are supplied).
-#'   Missing person/observation identities remain pending and are excluded from
-#'   population denominators; source_id must always be explicit.
+#' use maximum within-participant primary-file share; prevalence requires
+#' positive foreground time. Missing measurements are never imputed to zero.
+#' @param manifest Data frame with `source_id`, `person_id`, `observation_id`,
+#'   `selected_primary`, and `rda_path` (unless `data` or precomputed tables are
+#'   supplied). Missing participant or observation identities remain pending and
+#'   are excluded from population denominators; `source_id` must always be
+#'   explicit.
 #' @param dictionary NULL uses the bundled dictionary.
 #' @param policy Policy from [appusage_category_policy()].
-#' @param data Optional named list of saved data objects keyed by source_id.
+#' @param data Optional named list of saved data objects keyed by `source_id`.
 #' @param inventory,metrics,source_status Optional source tables for checkpointed
 #'   extraction. Supply all three together; they must cover the manifest sources.
-#' @return An `appusage_category_profile` with apps, review, person_app, source_status
-#'   and an immutable classification contract.
+#' @return An `appusage_category_profile` with `apps`, `review`, `person_app`,
+#'   `source_status`, and an immutable classification contract.
 #' @examples
 #' data(appusage_demo)
 #' # Explicit teaching label; all app identities are fictional.
@@ -122,7 +123,7 @@ appusage_category_manifest <- function(manifest) {
 #'   observation_id = "DEMO-001", selected_primary = TRUE)
 #' profile <- profile_uncoded_apps(sources, dictionary,
 #'   data = list(line_seven_days = appusage_demo$records$line_seven_days$data))
-#' # One positive-foreground person is the denominator in this small example.
+#' # One positive-foreground participant forms the denominator in this small example.
 #' stopifnot(all(profile$apps$n_people_denominator == 1L))
 #' profile$apps[, c("app_key", "max_person_share", "prevalence", "disposition")]
 #' @export

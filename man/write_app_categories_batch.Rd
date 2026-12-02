@@ -43,9 +43,10 @@ back to the same \code{proc-2} RDA file.
 }
 \details{
 Uses \code{\link[=update_app_categories_cache]{update_app_categories_cache()}} for paired updates and checkpoint
-recovery. Return rows include each path, action and outcome. With an identical
-dictionary/policy contract and intact pair, \code{resume = TRUE} reuses the result.
-Only classification and its related metadata/projections are refreshed.
+recovery. Return rows include each path, action, and outcome. With an
+identical dictionary/policy contract and intact pair, \code{resume = TRUE} reuses
+the result, refreshing only classification and its related metadata and
+projections.
 }
 \examples{
 local({

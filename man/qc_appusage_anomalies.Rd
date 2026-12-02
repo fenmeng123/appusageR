@@ -39,7 +39,7 @@ threshold in milliseconds.}
 \item{meta_diff_ratio}{Relative meta summary-vs-episode duration difference
 threshold.}
 
-\item{source_qc_config}{Optional named list overriding the coherent 0.3.4-F
+\item{source_qc_config}{Optional named list overriding the default
 source-anomaly QC thresholds. This changes flags and eligibility only;
 source rows are never removed or rewritten.}
 }
@@ -52,7 +52,7 @@ data without filtering or modifying the data. The checks are intended for
 metadata and summary reporting.
 }
 \details{
-The result separates anomaly counts, severity, thresholds and
+The result separates anomaly counts, severity, thresholds, and
 \code{source_anomaly_qc}. Counts can overlap across rules and are not numbers of
 excluded participants. Supply the saved source metadata for export-span
 checks. \code{\link[=assess_appusage_qc]{assess_appusage_qc()}} combines these metrics with daily coverage;

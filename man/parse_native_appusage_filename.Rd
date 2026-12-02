@@ -20,7 +20,7 @@ Native APP Usage exports are expected to use names such as
 provenance only; content detection remains the parser source of truth.
 }
 \details{
-The list includes filename type, export timestamp and parse status/warning.
+The list includes filename type, export timestamp, and parse status/warning.
 Timestamps use the supplied timezone. The helper accepts a native postfix
 within a renamed upload; the upload sequence is parsed separately by
 \code{\link[=parse_wenjuanxing_upload_filename]{parse_wenjuanxing_upload_filename()}}.

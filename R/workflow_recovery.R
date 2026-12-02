@@ -76,8 +76,8 @@ appusage_second_cache_for_options <- function(cache, options, provenance = NULL,
 }
 
 appusage_research_values_compatible <- function(recorded, requested) {
-  # These two settings own labels/counts, not numerical research values. The
-  # executor synchronizes them before publishing/reusing the research cache.
+  # These two settings govern labels and counts, not numerical research values. The
+  # executor synchronizes them before publishing or reusing the research cache.
   if (is.null(recorded)) return(FALSE)
   for (name in c("max_episode_ms", "max_daily_app_ms")) {
     recorded$configuration[[name]] <- requested$configuration[[name]]

@@ -2,8 +2,8 @@
 
 appusageR turns Android text exports from APP Usage / Screen Time into structured
 data for behavioral and mobile-sensing research. It parses logs, reconstructs
-episodes, summarizes daily app use, evaluates quality, adds application categories
-and links sources to self-report records.
+episodes, summarizes daily app use, evaluates quality, adds application
+categories, and links sources to self-report records.
 
 **Package:** 0.3.12 · **App dictionary:** 2.0.0 · **Scientific schema:** 0.3.5
 
@@ -11,18 +11,18 @@ and links sources to self-report records.
 
 ## Install and explore
 
-Requires R 4.1.0 or later. To install from GitHub with the tutorials:
+Requires R 4.1.0 or later. With the source archive in your working directory,
+install its dependencies from CRAN and then install the package:
 
 ```r
-install.packages(c("remotes", "knitr", "rmarkdown"))
-remotes::install_github("fenmeng123/appusageR", build_vignettes = TRUE)
+install.packages(c("cli", "jsonlite", "openxlsx", "parallelly", "readxl", "stringi", "tibble"))
+install.packages("appusageR_0.3.12.tar.gz", repos = NULL, type = "source")
 library(appusageR)
 help("appusageR")
 ```
 
-Building the HTML tutorials requires Pandoc, which RStudio supplies. To install
-only the package and function help, omit `build_vignettes = TRUE`; the tutorial
-sources linked below remain available on GitHub.
+The built source archive includes six tutorials. Use
+`vignette(package = "appusageR")` to open their index.
 
 Load the shared fictional data and inspect one source:
 
@@ -54,25 +54,23 @@ data. File-writing steps use temporary directories and one worker.
 
 The last tutorial includes an all-failure project with five preserved input
 diagnoses. The category tutorial distinguishes resolved labels, unresolved
-conflicts, provisional residuals and insufficient statistics.
+conflicts, provisional residuals, and insufficient measurement data.
 
-All 61 public functions have runnable Examples. The
+All 61 public functions have runnable examples. The
 [configuration reference](man/appusage_configuration.Rd) (`?appusage_configuration`)
 lists the 46 workflow settings and five category-policy arguments, including
-defaults, units, valid choices and affected stages.
+defaults, units, valid choices, and affected stages.
 
 ## Run the complete synthetic project
 
 ```r
 demo("synthetic-project", package = "appusageR", ask = FALSE)
-summary(demo_result)
-demo_result$matched_self_report[, c("survey_id", "moSens_match_status")]
 ```
 
-The demo processes 15 uploads with two file workers, evaluates QC and retains all
-17 survey rows. Inspect `demo_output`, then remove that temporary directory with
-`unlink(demo_output, recursive = TRUE)`. See `?appusage_synthetic_project` for a
-serial alternative and the original single-day example.
+The demo displays the processing status of 15 uploads, their QC results, and
+the links for all 17 survey rows. It uses two file workers and cleans up its
+temporary caches when it finishes. See `?appusage_synthetic_project` to run
+the workflow with your own output directory or a single worker.
 
 ## Data flow
 
@@ -98,10 +96,10 @@ character columns: `App_Name`, `App_Name_Repaired`, `App_UUID`, `Level_1_Categor
 and `Level_2_Category`. It has 14 functional L1 categories, 31 functional L2
 categories, and the provisional pair `Others / Unclassified`.
 
-The dictionary retains 11,849 parent rows. Another 16,239 app-name/alias rows
-cover 14,118 added identities: 1,925 have author-approved functional labels and
-12,193 have provisional residual labels. Residuals indicate pending
-classification, not measured low use or completed independent review.
+The dictionary retains 11,849 parent rows. Another 16,239 app-name and alias
+rows cover 14,118 added identities: 1,925 have author-approved functional labels
+and 12,193 have provisional residual labels. Provisional residuals indicate
+pending classification, not low observed use or completed independent review.
 
 ```r
 data(app_category_dictionary)
@@ -111,7 +109,7 @@ attr(app_category_dictionary, "dictionary_provenance")$dictionary_version
 Package names take priority; exact names can resolve candidates within a package
 or provide an unambiguous fallback. Unresolved conflicts remain pending.
 `update_app_categories_cache()` updates existing proc-2 pairs independently.
-`profile_uncoded_apps()` uses explicit people and selected primary files to
+`profile_uncoded_apps()` uses distinct participants and selected primary files to
 prioritize dictionary additions. See tutorial 5 for thresholds and denominators.
 
 Dictionary versions follow independent `MAJOR.MINOR.PATCH` rules: PATCH corrects

@@ -36,10 +36,11 @@ elapsed
 resumed$run_record$tasks
 ```
 
-The entry point still spends time validating evidence and constructing results.
-Read actual stage actions alongside elapsed time. A metadata preview is cheaper
-but does not load and validate scientific content. See
-`?appusage_configuration` for `source_verification` options.
+Even when stages are reused, the workflow still spends time validating evidence
+and assembling results, so inspect the actual stage actions alongside elapsed
+time. A metadata preview is faster because it skips loading and validating
+scientific content; see `?appusage_configuration` for `source_verification`
+options.
 
 ## Missing JSON and damaged RDA
 
@@ -77,14 +78,14 @@ stopifnot(identical(cache$data, appusage_demo$records$line_seven_days$data))
 expected_warnings
 ```
 
-A missing or damaged pair is different from a complete terminal input diagnosis.
-The example records and displays the expected missing-file/invalid-RDA warnings;
-any other warning is left to R's normal handler.
-The planner selects the required work from compatible upstream caches; it does
-not turn every source into a fresh run. `?plan_appusage_project_rebuild` offers a
-metadata-only inventory for older layouts. `run_appusage_stage("summary", ...)`
-rebuilds projections from valid caches; rebuilding a summary is not scientific
-reprocessing.
+A missing or damaged cache pair is distinct from a complete terminal input
+diagnosis. This example captures and displays the expected missing-file and
+invalid-RDA warnings while leaving any other warnings to R's standard handler.
+The planner schedules only the required work from compatible upstream caches
+rather than forcing every source into a fresh run. `?plan_appusage_project_rebuild`
+provides a metadata-only inventory for older layouts, and
+`run_appusage_stage("summary", ...)` rebuilds projections from valid caches
+without scientific reprocessing.
 
 ## Inspect a partial source failure
 
@@ -97,9 +98,9 @@ conditionMessage(issue)
 ```
 
 This source contains one valid interval and one interval missing its end time.
-Its critical structural diagnosis is preserved, rather than publishing the valid
-fragment as if it were a complete source. The next project example retains this
-and four other diagnoses through an unchanged resume.
+The package preserves this critical structural diagnosis rather than publishing
+the valid fragment as if it were a complete source. The next project tutorial
+retains this and four other diagnoses across an unchanged resume.
 
 ```{r cleanup}
 unlink(work, recursive = TRUE)

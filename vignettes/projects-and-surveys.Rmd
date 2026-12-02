@@ -45,9 +45,9 @@ stopifnot(identical(batch$projects$project_id, c("009", "010")),
 ```
 
 `strict = FALSE` retains per-source diagnosed failures. `continue_on_error = FALSE`
-stops the collection on a project-level failure; a complete set of diagnosed
-invalid inputs is not such a failure. Batch checkpoints belong in a directory
-separate from all input and output projects.
+halts the collection only on a project-level failure, which does not include a
+project whose sources all fail with valid per-source diagnoses. Batch checkpoints
+belong in a directory separate from all input and output projects.
 
 ## Inspect full-project results and survey links
 
@@ -88,16 +88,16 @@ linked$file_matches
 ```
 
 Eight questionnaire rows match. The remaining nine comprise five uploads without
-proc-2, one filename mismatch, one sequence mismatch, one missing upload and one
-unresolved upload. All 17 rows and their original values survive. Sequence `109`
-has two source uploads: both caches remain, while generic matching uses export
-priority and submission-time proximity to select a candidate. This is distinct
-from a study-specific reupload/retest/original priority policy.
+`proc-2`, one filename mismatch, one sequence mismatch, one missing upload, and
+one unresolved upload. All 17 rows and their original values survive. Sequence
+`109` has two source uploads: both caches remain, while generic matching uses
+export priority and submission-time proximity to select a candidate. This rule is
+distinct from a study-specific reupload/retest/original priority policy.
 
-`run_appusage_project_workflow()` combines folder/workbook discovery with these
-operations; `demo("synthetic-project", package = "appusageR", ask = FALSE)` runs
-that adapter with two file workers. For your own collection, supply the explicit
-registry and questionnaire column names rather than relying on this layout.
+`run_appusage_project_workflow()` combines folder and workbook discovery with
+these operations, and `demo("synthetic-project", package = "appusageR", ask = FALSE)`
+runs that adapter with two file workers. For your own collection, supply explicit
+registry and questionnaire column names rather than relying on this folder layout.
 
 ## All-failure delivery and resume
 
@@ -113,9 +113,10 @@ stopifnot(all(vapply(reports, function(x) isTRUE(x$complete), logical(1))))
 print(reports[[2L]])
 ```
 
-Both projects pass content delivery. Single-project and collection resume retain
-all five terminal failures. On an unchanged collection, each project reports
-`skipped_complete` with action `reuse`; its source issues remain visible.
+Both projects pass content validation. Both single-project and collection resume
+retain all five terminal failures. On an unchanged collection, each project
+reports `skipped_complete` with action `reuse`, while its source issues remain
+visible.
 
 ```{r collection-resume}
 again <- run_appusage_projects(projects, file.path(work, "batch"),
@@ -128,11 +129,12 @@ stopifnot(all(again$projects$status == "skipped_complete"),
           isTRUE(validate_appusage_project(projects$output_dir[2L], verify = "content")$complete))
 ```
 
-The earlier `invalid 'file' argument` on all-failure collection resume is fixed:
-the protection check accepts the all-missing path column read from the saved CSV.
-Existing scientific artifacts retain the same content and compatibility checks.
-Collection reuse runs no parsing, scientific processing, QC or questionnaire
-matching stages; it preserves the saved diagnoses and results.
+During an all-failure collection resume, the saved CSV summary stores the
+missing cache-path column as all-`NA` values, which the artifact-protection
+check accepts without triggering an invalid-file error while continuing to
+enforce integrity checks on any existing scientific artifacts. Collection reuse
+skips parsing, scientific processing, QC, and questionnaire matching, preserving
+the saved diagnoses and results.
 
 | All-failure input | Diagnosis |
 |---|---|
@@ -142,11 +144,11 @@ matching stages; it preserves the saved diagnoses and results.
 | Binary content with `.txt` suffix | Binary signature rather than text |
 | Incomplete interval structure | Critical missing end-time evidence |
 
-The second project accounts for 5/5 sources but has 0/5 successful research
-outputs and zero evaluated QC records. Its delivery check passes because the
-terminal diagnoses and required downstream states are intact. It supplies no
-analytic sample. This is why delivery completeness and QC use different
-denominators.
+The second project accounts for 5/5 sources, with 0/5 successful research
+outputs and zero evaluated QC records. Its validation check passes because the
+terminal diagnoses and required downstream states are intact, even though it
+supplies no analytic sample. This illustrates why delivery completeness and QC
+use different denominators.
 
 ```{r cleanup}
 unlink(work, recursive = TRUE)

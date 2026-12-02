@@ -1,6 +1,6 @@
 #' Read APP Usage text into normalized lines
 #'
-#' Module 1 convenience wrapper for raw APP Usage text input. It keeps only the
+#' Convenience wrapper for raw APP Usage text input. It keeps only the
 #' normalized line vector plus lightweight source metadata, so the result can be
 #' passed directly to `run_first_level_appusage()`.
 #'
@@ -11,8 +11,8 @@
 #' @return A lightweight `appusage_text` list.
 #' @details
 #' The result contains `lines`, source basename/path, requested encoding,
-#' line count and read warnings. Passing it to the first-level wrapper keeps
-#' source identity while reusing the decoded text.
+#' line count, and read warnings. Passing it to [run_first_level_appusage()]
+#' preserves source identity while reusing the decoded text.
 #' @seealso [appusage_demo], [appusage_synthetic_project]
 #' @examples
 #' data(appusage_demo)
@@ -60,9 +60,9 @@ read_appusage_text <- function(x, input = c("file", "text", "lines"),
 
 #' Run first-level APP Usage preprocessing for one source
 #'
-#' Module 2 wrapper around content detection and the faithful raw parsers. When
-#' cache writing is requested, it writes the same BIDS-like `proc-1` RDA/JSON
-#' pair used by batch preprocessing.
+#' Single-source wrapper around content detection and the faithful raw parsers.
+#' When cache writing is requested, it writes the same BIDS-like `proc-1`
+#' RDA/JSON pair used by batch preprocessing.
 #'
 #' @param x File path, text, lines, or an `appusage_text` object from
 #'   `read_appusage_text()`.
@@ -82,7 +82,7 @@ read_appusage_text <- function(x, input = c("file", "text", "lines"),
 #' @return An `appusage_first_level` list with parsed data and metadata.
 #' @details
 #' Inspect `status` before using `data`. Successful results contain faithful
-#' format-specific tables, `metadata` and optional cache paths. `strict = FALSE`
+#' format-specific tables, `metadata`, and optional cache paths. `strict = FALSE`
 #' returns a failed-source result; `parser_strict = TRUE` retains the parser
 #' quality gate. File names identify the source; content determines its format.
 #' @seealso [appusage_demo], [appusage_synthetic_project]
@@ -136,7 +136,7 @@ run_first_level_appusage <- function(x, input = c("file", "text", "lines"),
 
 #' Run second-level APP Usage preprocessing for one source
 #'
-#' Module 3 wrapper around [make_second_level_appusage()] and
+#' Single-source wrapper around [make_second_level_appusage()] and
 #' [write_second_level_appusage()]. Meta episode reconstruction is explicit and
 #' enabled by default in second-level meta processing.
 #'
@@ -164,12 +164,12 @@ run_first_level_appusage <- function(x, input = c("file", "text", "lines"),
 #'
 #' @return An `appusage_second_level` list.
 #' @details
-#' The successful result has `data` (typed event/episode/daily tables),
-#' `data_file` and `metadata_file`; paths are missing for in-memory execution.
-#' Unavailable grains are typed empty tables. In mixed auto mode, omitted meta
-#' options use native line episodes/daily totals and meta events. Explicit meta
-#' reconstruction requires selecting the meta component at first level.
-#' Durations and timestamps ending in `_ms` are numeric milliseconds.
+#' The successful result has `data` (typed `event`, `episode`, and `daily`
+#' tables), `data_file`, and `metadata_file`; paths are missing for in-memory
+#' execution. Unavailable grains are typed empty tables. In mixed auto mode,
+#' omitted meta options use native line episodes/daily totals and meta events.
+#' Explicit meta reconstruction requires selecting the meta component at first
+#' level. Durations and timestamps ending in `_ms` are numeric milliseconds.
 #' @seealso [appusage_demo], [appusage_synthetic_project]
 #' @examples
 #' data(appusage_demo)
@@ -254,8 +254,8 @@ run_second_level_appusage <- function(x, export_type = NULL,
 
 #' Run APP Usage QC
 #'
-#' Module 4 wrapper for in-memory daily QC or project-level QC metadata updates.
-#' In project mode this calls [write_qc_metadata_batch()] and updates `proc-2`
+#' Wrapper for in-memory daily QC or project-level QC metadata updates. In
+#' project mode, this calls [write_qc_metadata_batch()] and updates `proc-2`
 #' JSON metadata without creating `proclevel-3`.
 #'
 #' @param x A daily data frame, second-level data list, or second-level wrapper
@@ -350,18 +350,19 @@ run_qc_appusage <- function(x = NULL, project_dir = NULL,
 
 #' Extract uncoded apps after category enrichment
 #'
-#' Module 5 helper for dictionary maintenance. It reports rows where either
-#' category column is missing and does not infer or assign categories.
+#' Dictionary-maintenance helper that reports rows where either category column
+#' is missing without inferring or assigning categories.
 #'
 #' @param x Data frame or second-level data list after [add_app_categories()].
 #'
-#' @return A tibble of de-duplicated uncoded app rows.
+#' @return A tibble of deduplicated uncoded app rows.
 #' @details
 #' Identities are deduplicated across available grains. Duration and `n_rows`
-#' come from one canonical usage table, rather than summing event, episode and
-#' daily representations. `ALL` rows are excluded. Missing or unusable duration
-#' is `NA`, not zero. For population denominators and manual-review priorities
-#' use [profile_uncoded_apps()] with an explicit primary-source/person manifest.
+#' come from one canonical usage table rather than summing event, episode, and
+#' daily representations. `ALL` rows are excluded, and missing or unusable
+#' durations are `NA` rather than zero. For population denominators and
+#' manual-review priorities, use [profile_uncoded_apps()] with an explicit
+#' primary-source and participant manifest.
 #' @seealso [appusage_demo], [appusage_synthetic_project], [appusage_configuration]
 #' @examples
 #' data(appusage_demo)
@@ -415,7 +416,7 @@ extract_uncoded_apps <- function(x) {
 #' Run the standard APP Usage preprocessing workflow
 #'
 #' Shared, configuration-driven execution of faithful parsing, research-data
-#' construction, routine QC and optional category/relationship modules.
+#' construction, routine QC, and optional category and relationship modules.
 #'
 #' @param x Input vector passed to [read_appusage_batch()].
 #' @param output_dir Parent output directory for the BIDS-like project folder.
@@ -447,12 +448,13 @@ extract_uncoded_apps <- function(x) {
 #' @param plan Optional [plan_appusage_workflow()] result; revalidated at run time.
 #' @param resume Whether compatible existing source stages may be reused.
 #' @details
-#' Results include `first_level`, `second_level`, `qc`, `project_dir`,
-#' `plan` and `run_record`. Resume using the same exact output project directory
-#' so its manifest/configuration and paired artifacts can be checked.
-#' `overwrite` is not needed for an ordinary unchanged resume. A missing or
-#' invalid pair schedules the affected stage; upstream compatible work is reused.
-#' The example creates and repairs only a temporary teaching cache.
+#' Results include `first_level`, `second_level`, `qc`, `project_dir`, `plan`,
+#' and `run_record`. Resume using the same exact output project directory so its
+#' manifest, configuration, and paired artifacts can be checked. `overwrite` is
+#' not needed for an ordinary unchanged resume. A missing or invalid pair
+#' schedules the affected stage, while compatible upstream work is reused. For
+#' examples of repairing a damaged cache, see
+#' `vignette("caches-and-recovery", package = "appusageR")`.
 #' @seealso [appusage_demo], [appusage_synthetic_project]
 #' @examples
 #' local({
@@ -463,16 +465,10 @@ extract_uncoded_apps <- function(x) {
 #'   on.exit(unlink(output, recursive = TRUE))
 #'   result <- run_appusage_workflow(path, project_dir = output,
 #'     parallel = FALSE, n_cores = 1L, progress = FALSE, strict = TRUE)
-#'   plan <- plan_appusage_workflow(project_dir = output, verify = "content")
-#'   stopifnot(all(plan$tasks$action %in% c("reuse", "disabled")))
+#'   print(result$qc[, c("participant_id", "qc_status", "pass_qc")])
 #'   resumed <- run_appusage_workflow(project_dir = output)
-#'   stopifnot(all(attr(resumed$first_level, "execution_actions") == "reuse"))
-#'   # Remove only the generated temporary proc-2 JSON to demonstrate repair.
-#'   unlink(result$second_level$second_level_metadata_file[[1L]])
-#'   repair <- plan_appusage_workflow(project_dir = output, verify = "content")
-#'   stopifnot(repair$tasks$action[repair$tasks$stage == "research_data"] == "run")
-#'   restored <- run_appusage_workflow(project_dir = output)
-#'   stopifnot(file.exists(restored$second_level$second_level_metadata_file[[1L]]))
+#'   actions <- attr(resumed$first_level, "execution_actions")
+#'   stopifnot(nrow(result$qc) == 1L, length(actions) == 1L, actions == "reuse")
 #' })
 #' @export
 run_appusage_workflow <- function(x = NULL, output_dir = NULL, ids = NULL,

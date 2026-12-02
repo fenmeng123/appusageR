@@ -12,21 +12,21 @@ illustrates successful and unsuccessful two-key matching.
 \details{
 Locate the files with \code{system.file("extdata", "synth", package = "appusageR")}. The project has the character ProjectID \code{"009"}.
 \code{scenarios.csv} describes each source and its independently specified expected
-counts, duration and default day-QC result. Durations exclude the \code{ALL} total
+counts, duration, and default day-QC result. Durations exclude the \code{ALL} total
 rows retained in day exports. \code{expected-links.csv} lists the expected status
 of every questionnaire row and the selected source for successful matches.
 
 \code{ProjectID-009-WJXraw-synthetic.xlsx} contains \code{Survey} and \code{Fields} sheets;
-\code{survey.csv} is its text equivalent. Use \code{sequence_id}, \code{upload} and
+\code{survey.csv} is its text equivalent. Use \code{sequence_id}, \code{upload}, and
 \code{submitted_at} as the matching columns. Dates represent local wall time in
 Asia/Shanghai. The blank sleep response and zero self-reported phone use are
-intentional. Every value and identity was created for teaching, under GPL-3.
+intentional. Every value and identity was created for teaching under GPL-3.
 
 Run \code{demo("synthetic-project", package = "appusageR", ask = FALSE)} for
-processing with two file workers, QC and questionnaire matching. It writes
+processing with two file workers, QC, and questionnaire matching. It writes
 only to a temporary output directory and retains the five input diagnoses.
-Project files are processed in parallel; this does not run multiple projects
-simultaneously. See the installed \code{README.md} beside the data for the full
+Files within a project are processed in parallel; multiple projects are not
+run concurrently. See the installed \code{README.md} beside the data for the full
 scenario map and expected totals.
 }
 \examples{

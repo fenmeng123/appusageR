@@ -1,4 +1,4 @@
-# One source-level projection owns the project CSV. Module writers provide only
+# One source-level projection manages the project CSV. Module writers provide only
 # their current rows; existing annotations and upstream failures remain visible.
 appusage_project_summary <- function(project_dir, fresh = NULL, write = TRUE) {
   appusage_count("summary_projection", 0)
@@ -81,7 +81,7 @@ appusage_apply_match_projection <- function(summary, file_matches) {
   summary$self_report_sequence_id[has_match] <-
     file_matches$self_report_sequence_id[matched[has_match]]
   # The WJX projection has always placed diagnostic references after matching
-  # fields. Preserve that layout when matching is first added by this service.
+  # fields. Preserve that layout when matching is first added here.
   diagnostics <- intersect(c("diagnostic_report", "diagnostic_json"), names(summary))
   summary[c(setdiff(names(summary), diagnostics), diagnostics)]
 }

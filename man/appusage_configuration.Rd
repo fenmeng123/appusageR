@@ -24,7 +24,7 @@ and interval boundaries. Strings below are character scalars.\tabular{ll}{
 \itemize{
 \item \code{parse$type}: Content selection: \code{auto}, \code{line}, \code{meta}, \code{day}, \code{app}, or \code{legacy}. Auto retains supported mixed line/meta blocks; legacy selects one component.
 \item \code{parse$input}: \code{file}, \code{text}, or \code{lines}. Project/cache workflows use file inputs; text/lines are useful with the in-memory readers.
-\item \code{parse$encoding}: Automatic decoding or a nonempty source-encoding name, e.g. \code{"UTF-8"}.
+\item \code{parse$encoding}: Automatic decoding or a non-empty source-encoding name, e.g. \code{"UTF-8"}.
 \item \code{parse$parser_strict}: Logical: malformed parser structures produce an error condition. Batch continuation is controlled separately by \code{execution$strict}.
 \item \code{time$tz}: Valid timezone used for timestamp-derived dates and midnight boundaries.
 }
@@ -34,7 +34,7 @@ and interval boundaries. Strings below are character scalars.\tabular{ll}{
 
 Numeric durations are milliseconds. Event-type vectors contain Android
 UsageEvents codes. Numeric configuration values must be finite and
-nonnegative; scalar settings accept one value.\tabular{ll}{
+non-negative; scalar settings accept one value.\tabular{ll}{
    Setting \tab Default \cr
    \code{reconstruction$include_collection_app} \tab \code{TRUE} \cr
    \code{reconstruction$reconstruct_meta} \tab \code{TRUE} \cr
@@ -91,7 +91,7 @@ to change study criteria. See \code{\link[=qc_appusage_day]{qc_appusage_day()}} 
 
 \itemize{
 \item \code{qc$enabled}: Logical: execute routine source QC.
-\item \code{qc$require_all_weekdays}: Logical: require Monday through Sunday among nonempty dates.
+\item \code{qc$require_all_weekdays}: Logical: require Monday through Sunday among non-empty dates.
 \item \code{qc$min_nonempty_days}: Minimum count of days with positive valid use.
 \item \code{qc$use_all_apps_row}: Logical: use the exported ALL total for daily QC instead of summing application rows.
 \item \code{qc$drop_likely_total_all_rows}: Logical: omit likely multi-day ALL totals from daily QC.
@@ -121,7 +121,7 @@ A dictionary update refreshes classification for an explicitly requested run.\ta
 \itemize{
 \item \code{category$enabled}: Logical: attach category labels.
 \item \code{category$dictionary}: Bundled dictionary; alternatively a dictionary data frame or Excel path.
-\item \code{category$overwrite}: Logical: replace existing nonmissing category values.
+\item \code{category$overwrite}: Logical: replace existing non-missing category values.
 \item \code{category$policy}: Validated classification/review policy from its constructor.
 \item \code{category$profile}: Optional frozen result of \code{profile_uncoded_apps()}.
 \item \code{category$manifest}: Optional explicit source/person/observation/primary-source manifest for profiling.
@@ -139,18 +139,19 @@ manual dictionary version and the package version.\tabular{ll}{
 }
 
 \itemize{
-\item \code{share_threshold}: Proportion from 0 to 1 inclusive; a person's maximum primary-file foreground share at or above this value triggers review.
-\item \code{prevalence_threshold}: Proportion from 0 to 1 inclusive; positive-foreground person prevalence at or above this value triggers review.
+\item \code{share_threshold}: Proportion from 0 to 1 inclusive; a participant's maximum primary-file foreground share at or above this value triggers review.
+\item \code{prevalence_threshold}: Proportion from 0 to 1 inclusive; positive-foreground participant prevalence at or above this value triggers review.
 \item \code{auto_other}: Logical: assign the residual pair to measurable unknown apps below both thresholds.
-\item \code{other_l1}: Nonempty character residual L1 label.
-\item \code{other_l2}: Nonempty character residual L2 label.
+\item \code{other_l1}: Non-empty character residual L1 label.
+\item \code{other_l2}: Non-empty character residual L2 label.
 }
 
-Thresholds use inclusive OR logic. The fixed policy uses a person's maximum
-share across primary observations and positive-foreground presence across
-people. Missing metrics remain pending. A manifest identifies primary files,
-shared observations and people explicitly; file counts are not person counts.
-Dictionary matches and residual assignments are reported separately.
+Thresholds use inclusive OR logic. The fixed policy uses a participant's
+maximum share across primary observations and positive-foreground presence
+across participants. Missing metrics remain pending. A manifest identifies
+primary files, shared observations, and participants explicitly; file counts
+are not participant counts. Dictionary matches and residual assignments are
+reported separately.
 }
 
 \section{Questionnaire matching}{
@@ -212,11 +213,13 @@ They are distinct from scientific criteria.\tabular{ll}{
 }
 
 Planning with \code{verify = "metadata"} is a metadata preview. Use
-\code{\link[=validate_appusage_project]{validate_appusage_project()}} with \code{verify = "content"} for content delivery
+\code{\link[=validate_appusage_project]{validate_appusage_project()}} with \code{verify = "content"} for content validation
 checks. An invalid upstream cache in cache-only mode is blocked rather than
-reparsed. In lower-level batch APIs the worker argument is \code{n_cores};
+reparsed. In lower-level batch APIs, the worker argument is \code{n_cores};
 \code{\link[=run_appusage_projects]{run_appusage_projects()}} uses \code{workers} (default eight) while executing
-projects serially. The examples use one worker; the installed
+projects serially. When R enables its check-time core limit, all file
+stages use at most two workers, including requests with a cap override.
+The examples use one worker; the installed
 \code{demo("synthetic-project", package = "appusageR")} demonstrates parallel work.
 }
 

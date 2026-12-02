@@ -54,13 +54,14 @@ stopifnot(nrow(result$first_level) == 2L,
 knitr::include_graphics(system.file("figures", "workflow.svg", package = "appusageR"))
 ```
 
-`proc-1` holds faithful parsed data. `proc-2` holds standardized research tables;
-its paired JSON owns routine QC and category metadata. Use
-`?appusage_configuration` for defaults, units, accepted values and stage scope.
+`proc-1` holds faithful parsed data. `proc-2` holds standardized research tables,
+and its paired JSON stores routine QC and category metadata. Use
+`?appusage_configuration` for defaults, units, accepted values, and stage scope.
 
 ## Inspect one saved source
 
-Load each RDA into its own environment. Every cache owns one object named `data`.
+Load each RDA into its own environment; every cache contains a single object
+named `data`.
 
 ```{r inspect}
 pair <- result$second_level[1L, ]

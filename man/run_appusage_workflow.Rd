@@ -91,15 +91,16 @@ summaries and paths.
 }
 \description{
 Shared, configuration-driven execution of faithful parsing, research-data
-construction, routine QC and optional category/relationship modules.
+construction, routine QC, and optional category and relationship modules.
 }
 \details{
-Results include \code{first_level}, \code{second_level}, \code{qc}, \code{project_dir},
-\code{plan} and \code{run_record}. Resume using the same exact output project directory
-so its manifest/configuration and paired artifacts can be checked.
-\code{overwrite} is not needed for an ordinary unchanged resume. A missing or
-invalid pair schedules the affected stage; upstream compatible work is reused.
-The example creates and repairs only a temporary teaching cache.
+Results include \code{first_level}, \code{second_level}, \code{qc}, \code{project_dir}, \code{plan},
+and \code{run_record}. Resume using the same exact output project directory so its
+manifest, configuration, and paired artifacts can be checked. \code{overwrite} is
+not needed for an ordinary unchanged resume. A missing or invalid pair
+schedules the affected stage, while compatible upstream work is reused. For
+examples of repairing a damaged cache, see
+\code{vignette("caches-and-recovery", package = "appusageR")}.
 }
 \examples{
 local({
@@ -110,16 +111,10 @@ local({
   on.exit(unlink(output, recursive = TRUE))
   result <- run_appusage_workflow(path, project_dir = output,
     parallel = FALSE, n_cores = 1L, progress = FALSE, strict = TRUE)
-  plan <- plan_appusage_workflow(project_dir = output, verify = "content")
-  stopifnot(all(plan$tasks$action \%in\% c("reuse", "disabled")))
+  print(result$qc[, c("participant_id", "qc_status", "pass_qc")])
   resumed <- run_appusage_workflow(project_dir = output)
-  stopifnot(all(attr(resumed$first_level, "execution_actions") == "reuse"))
-  # Remove only the generated temporary proc-2 JSON to demonstrate repair.
-  unlink(result$second_level$second_level_metadata_file[[1L]])
-  repair <- plan_appusage_workflow(project_dir = output, verify = "content")
-  stopifnot(repair$tasks$action[repair$tasks$stage == "research_data"] == "run")
-  restored <- run_appusage_workflow(project_dir = output)
-  stopifnot(file.exists(restored$second_level$second_level_metadata_file[[1L]]))
+  actions <- attr(resumed$first_level, "execution_actions")
+  stopifnot(nrow(result$qc) == 1L, length(actions) == 1L, actions == "reuse")
 })
 }
 \seealso{

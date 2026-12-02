@@ -49,11 +49,11 @@
 #'
 #' @return Invisibly returns a tibble summary. It does not return parsed data.
 #' @details
-#' Each source has one summary row. `status`, `error_class` and
+#' Each source has one summary row. `status`, `error_class`, and
 #' `error_message` describe execution; `data_file` and `metadata_file` locate
-#' the proc-1 pair. Load the single `data` object into a separate environment.
+#' the `proc-1` pair. Load the single `data` object into a separate environment.
 #' This function performs parsing; [write_second_level_batch()] supplies
-#' standardized scientific tables and QC is a separate stage.
+#' standardized scientific tables, and QC is a separate stage.
 #' @seealso [appusage_demo], [appusage_synthetic_project]
 #' @examples
 #' local({
@@ -402,10 +402,11 @@ refresh_second_level_summary_from_metadata <- function(batch_summary,
 #' @return Invisibly returns an `appusage_second_level_subset_rerun` list.
 #' @details
 #' The returned list contains `selected_first_level`, the rebuilt
-#' `second_level` rows, the full merged `summary` and `n_selected`. Its defaults
+#' `second_level` rows, the full merged `summary`, and `n_selected`. Its defaults
 #' intentionally rebuild selected records (`overwrite = TRUE`, `resume = FALSE`).
 #' Use [plan_appusage_project_rebuild()] to inspect scope first. The example
-#' selects only the meta source from a two-source temporary teaching cache.
+#' starts with two first-level records and builds the second-level pair for the
+#' selected meta source.
 #' @seealso [appusage_demo], [appusage_synthetic_project], [appusage_configuration]
 #' @examples
 #' local({
@@ -416,14 +417,12 @@ refresh_second_level_summary_from_metadata <- function(batch_summary,
 #'   path <- file.path(folder, appusage_demo$sources$source_relpath[1:2])
 #'   first <- read_appusage_batch(path, project_dir = output,
 #'     parallel = FALSE, n_cores = 1L, progress = FALSE, strict = TRUE)
-#'   second <- write_second_level_batch(first,
-#'     parallel = FALSE, n_cores = 1L, progress = FALSE)
-#'
 #'   rerun <- rerun_second_level_project_subset(output,
 #'     filter = list(detected_type = "meta"), parallel = FALSE, n_cores = 1L,
 #'     progress = FALSE)
-#'   stopifnot(rerun$n_selected == 1L, nrow(rerun$summary) == 2L,
-#'             all(rerun$selected_first_level$detected_type == "meta"))
+#'   stopifnot(nrow(first) == 2L, rerun$n_selected == 1L,
+#'             identical(rerun$selected_first_level$detected_type, "meta"),
+#'             file.exists(rerun$second_level$second_level_data_file[[1L]]))
 #'   rerun$summary[, c("participant_id", "second_level_status")]
 #' })
 #' @export
@@ -1851,6 +1850,19 @@ write_metadata_json <- function(info, metadata_file) {
   )
 }
 
+appusage_make_local_cluster <- function(workers) {
+  if (workers > appusage_check_worker_limit()) {
+    cli::cli_abort("The R check environment permits at most two parallel workers.")
+  }
+  os <- Sys.info()
+  if (identical(os[["sysname"]], "Linux") &&
+      grepl("microsoft.*WSL2", os[["release"]], ignore.case = TRUE)) {
+    # Mirrored WSL shares localhost with Windows. Keep worker traffic on guest loopback.
+    return(parallelly::makeClusterPSOCK(workers, master = "127.0.0.2", useXDR = TRUE))
+  }
+  parallel::makePSOCKcluster(workers)
+}
+
 appusage_stop_cluster_safely <- function(cluster,
                                          stop_cluster = parallel::stopCluster) {
   tryCatch(
@@ -1923,7 +1935,7 @@ appusage_second_level_retry_worker_counts <- function(worker_count) {
 
 appusage_start_second_level_cluster <- function(worker_count, export_env) {
   package_root <- get("package_root", envir = export_env, inherits = FALSE)
-  cluster <- parallel::makeCluster(worker_count)
+  cluster <- appusage_make_local_cluster(worker_count)
   initialized <- FALSE
   on.exit({
     if (!initialized) {
@@ -2598,6 +2610,11 @@ appusage_emit_parallel_progress <- function(progress, stage, row, index, total) 
   invisible(NULL)
 }
 
+appusage_check_worker_limit <- function(available = Inf) {
+  setting <- tolower(Sys.getenv("_R_CHECK_LIMIT_CORES_", ""))
+  if (nzchar(setting) && setting != "false") min(2L, available) else Inf
+}
+
 validate_parallel_settings <- function(parallel, n_cores) {
   if (!is.logical(parallel) || length(parallel) != 1 || is.na(parallel)) {
     cli::cli_abort("`parallel` must be TRUE or FALSE.")
@@ -2610,6 +2627,7 @@ validate_parallel_settings <- function(parallel, n_cores) {
   if (is.na(max_cores) || max_cores < 1) {
     max_cores <- 1L
   }
+  n_cores <- as.integer(min(n_cores, appusage_check_worker_limit(max_cores)))
   if (n_cores > max_cores) {
     cli::cli_abort("`n_cores` ({n_cores}) cannot exceed available cores ({max_cores}).")
   }
@@ -2634,7 +2652,8 @@ resolve_appusage_parallel_workers <- function(parallel, n_cores,
   if (length(available_cores) != 1 || is.na(available_cores) || available_cores < 1) {
     available_cores <- 1L
   }
-  if (n_cores > available_cores) {
+  check_limit <- appusage_check_worker_limit(available_cores)
+  if (min(n_cores, check_limit) > available_cores) {
     cli::cli_abort("`n_cores` ({n_cores}) cannot exceed available cores ({available_cores}).")
   }
   if (!isTRUE(parallel)) {
@@ -2643,7 +2662,7 @@ resolve_appusage_parallel_workers <- function(parallel, n_cores,
     }
     return(1L)
   }
-  workers <- min(n_cores, available_cores, as.integer(max_workers))
+  workers <- as.integer(min(n_cores, available_cores, max_workers, check_limit))
   if (n_cores > workers) {
     cli::cli_inform("{stage} workers capped at {workers}.")
   }
@@ -3139,7 +3158,7 @@ process_batch_rows <- function(x, id_plan, type, input, output_dir, tz,
       length(pending), n_cores
     ))
   }
-  cluster <- parallel::makeCluster(n_cores)
+  cluster <- appusage_make_local_cluster(n_cores)
   on.exit(appusage_stop_cluster_safely(cluster), add = TRUE)
   package_root <- appusage_package_root_for_workers()
   parallel::clusterExport(
@@ -3320,7 +3339,7 @@ next_study_project_name <- function(output_dir) {
 }
 
 generate_project_id <- function() {
-  appusage_text_paste0(sample(c(0:9, letters[1:6]), size = 4, replace = TRUE), collapse = "")
+  substr(appusage_stable_text_md5(basename(tempfile())), 1L, 4L)
 }
 
 write_dataset_description_json <- function(project, summary, proclevel,

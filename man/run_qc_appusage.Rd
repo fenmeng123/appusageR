@@ -51,8 +51,8 @@ duration disagreement checks.}
 A QC tibble or project summary tibble.
 }
 \description{
-Module 4 wrapper for in-memory daily QC or project-level QC metadata updates.
-In project mode this calls \code{\link[=write_qc_metadata_batch]{write_qc_metadata_batch()}} and updates \code{proc-2}
+Wrapper for in-memory daily QC or project-level QC metadata updates. In
+project mode, this calls \code{\link[=write_qc_metadata_batch]{write_qc_metadata_batch()}} and updates \code{proc-2}
 JSON metadata without creating \code{proclevel-3}.
 }
 \details{

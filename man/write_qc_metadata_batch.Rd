@@ -68,10 +68,10 @@ Runs daily-data QC one second-level cache at a time, updates matching
 \verb{analytic_summary_table_proclevel-2.csv} from those metadata files.
 }
 \details{
-The return keeps source execution status, coverage \code{pass_qc} and
-grain-specific \verb{analysis_eligible_*} fields separate. Coverage/source QC
-belongs to proc-2 JSON. If changed duration thresholds own saved anomaly
-fields, those fields are synchronized from proc-1 before metadata publication.
+The return keeps source execution status, coverage \code{pass_qc}, and
+grain-specific \verb{analysis_eligible_*} fields separate. Coverage and source QC
+belong to \code{proc-2} JSON. If changed duration thresholds affect saved anomaly
+fields, those fields are recomputed from \code{proc-1} before metadata publication.
 See \code{\link[=assess_appusage_qc]{assess_appusage_qc()}} for the in-memory computation.
 }
 \examples{

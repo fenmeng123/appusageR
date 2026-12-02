@@ -113,11 +113,11 @@ preprocessing is the only step executed by this function. Later processing
 functions create their own processing-level folders when they run.
 }
 \details{
-Each source has one summary row. \code{status}, \code{error_class} and
+Each source has one summary row. \code{status}, \code{error_class}, and
 \code{error_message} describe execution; \code{data_file} and \code{metadata_file} locate
-the proc-1 pair. Load the single \code{data} object into a separate environment.
+the \code{proc-1} pair. Load the single \code{data} object into a separate environment.
 This function performs parsing; \code{\link[=write_second_level_batch]{write_second_level_batch()}} supplies
-standardized scientific tables and QC is a separate stage.
+standardized scientific tables, and QC is a separate stage.
 }
 \examples{
 local({

@@ -2,7 +2,7 @@
 % Please edit documentation in R/category_profile.R
 \name{profile_uncoded_apps}
 \alias{profile_uncoded_apps}
-\title{Profile unknown applications using explicit person and primary-source identities}
+\title{Profile unknown applications using explicit participant and primary-source identities}
 \usage{
 profile_uncoded_apps(
   manifest,
@@ -15,28 +15,29 @@ profile_uncoded_apps(
 )
 }
 \arguments{
-\item{manifest}{Data frame with source_id, person_id, observation_id,
-selected_primary and rda_path (unless data or precomputed tables are supplied).
-Missing person/observation identities remain pending and are excluded from
-population denominators; source_id must always be explicit.}
+\item{manifest}{Data frame with \code{source_id}, \code{person_id}, \code{observation_id},
+\code{selected_primary}, and \code{rda_path} (unless \code{data} or precomputed tables are
+supplied). Missing participant or observation identities remain pending and
+are excluded from population denominators; \code{source_id} must always be
+explicit.}
 
 \item{dictionary}{NULL uses the bundled dictionary.}
 
 \item{policy}{Policy from \code{\link[=appusage_category_policy]{appusage_category_policy()}}.}
 
-\item{data}{Optional named list of saved data objects keyed by source_id.}
+\item{data}{Optional named list of saved data objects keyed by \code{source_id}.}
 
 \item{inventory, metrics, source_status}{Optional source tables for checkpointed
 extraction. Supply all three together; they must cover the manifest sources.}
 }
 \value{
-An \code{appusage_category_profile} with apps, review, person_app, source_status
-and an immutable classification contract.
+An \code{appusage_category_profile} with \code{apps}, \code{review}, \code{person_app},
+\code{source_status}, and an immutable classification contract.
 }
 \description{
 Only saved canonical foreground measurements are used. Repeated observations
-use maximum within-person primary-file share; prevalence requires positive
-foreground time. Missing measurements are never imputed to zero.
+use maximum within-participant primary-file share; prevalence requires
+positive foreground time. Missing measurements are never imputed to zero.
 }
 \examples{
 data(appusage_demo)
@@ -47,7 +48,7 @@ sources <- data.frame(source_id = "line_seven_days", person_id = "101",
   observation_id = "DEMO-001", selected_primary = TRUE)
 profile <- profile_uncoded_apps(sources, dictionary,
   data = list(line_seven_days = appusage_demo$records$line_seven_days$data))
-# One positive-foreground person is the denominator in this small example.
+# One positive-foreground participant forms the denominator in this small example.
 stopifnot(all(profile$apps$n_people_denominator == 1L))
 profile$apps[, c("app_key", "max_person_share", "prevalence", "disposition")]
 }

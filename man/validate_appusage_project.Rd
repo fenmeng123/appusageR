@@ -34,11 +34,13 @@ saved manifest; supply current sources to detect additions and removals.}
 \value{
 An \code{appusage_delivery} report with \code{complete}, \code{status}, verification
 scope, checks, source/project tasks, overview, and suggested recovery calls.
-Diagnosed upstream failures remain in its source denominator. Complete
-delivery can include these failures; metadata previews remain unverified.
+\code{summary()} returns a named list of status, completeness, verification
+scope, source count, checks, overview, elapsed time, and suggested calls.
+\code{print()} displays the delivery status and check counts, and returns the
+original report invisibly.
 }
 \description{
-Checks saved source identities, stage contracts and project projections.
+Checks saved source identities, stage contracts, and project projections.
 Content verification additionally reads source bytes, checks cache signatures,
 and inspects one scientific RDA at a time. Metadata verification leaves
 payloads and questionnaire cells unopened. The report is read-only.

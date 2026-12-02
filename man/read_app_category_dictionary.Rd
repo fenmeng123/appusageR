@@ -18,7 +18,7 @@ A tibble with dictionary columns and matching diagnostics as
 attributes.
 }
 \description{
-Reads and standardizes the user's manually coded app category dictionary.
+Reads and standardizes a manually coded app category dictionary.
 The dictionary must contain \code{App_UUID}, \code{App_Name}, \code{Level_1_Category}, and
 \code{Level_2_Category}. \code{App_UUID} is matched against APP Usage \code{package_name}.
 }
@@ -29,13 +29,23 @@ matching-key helpers and lookup/diagnostic attributes. Use it as input to
 \code{\link[=add_app_categories]{add_app_categories()}}. A supplied Excel file follows the same column contract.
 }
 \examples{
-data(appusage_demo)
-dictionary <- read_app_category_dictionary()
-names(dictionary)
-classified <- add_app_categories(
-  appusage_demo$records$line_seven_days$data$daily, dictionary)
-# The org.example identities are fictional; inspect their actual match status.
-unique(classified[, c("package_name", "app_category_match_status")])
+local({
+  data(appusage_demo)
+  path <- tempfile(fileext = ".xlsx")
+  on.exit(unlink(path))
+  entry <- data.frame(App_UUID = "org.example.reader", App_Name = "Demo Reader",
+    Level_1_Category = "Education and Business",
+    Level_2_Category = "Books and Reference")
+  openxlsx::write.xlsx(entry, path)
+  dictionary <- read_app_category_dictionary(path)
+  daily <- appusage_demo$records$line_seven_days$data$daily
+  classified <- add_app_categories(daily, dictionary)
+  reader <- classified$package_name == entry$App_UUID
+  stopifnot(any(reader),
+    all(classified$Level_2_Category[reader] == entry$Level_2_Category))
+  fields <- c("package_name", "Level_2_Category", "app_category_match_status")
+  unique(classified[, fields])
+})
 }
 \seealso{
 \link{appusage_demo}, \link{appusage_synthetic_project}, \link{appusage_configuration}

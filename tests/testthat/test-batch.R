@@ -435,6 +435,8 @@ test_that("first-level memory allocation diagnostics include Windows R allocatio
 })
 
 test_that("first-level adaptive worker selector records low-risk and high-risk decisions", {
+  # Simulate an unrestricted host to exercise the separate memory policy.
+  local_mocked_bindings(appusage_check_worker_limit = function(available = Inf) Inf)
   high_memory <- list(
     detected_total_memory_bytes = 64 * 1024^3,
     detected_free_memory_bytes = 48 * 1024^3,
@@ -586,6 +588,48 @@ test_that("first-level worker tasks carry compact per-record payloads", {
   expect_equal(nrow(tasks[[1]]$id_info), 1L)
   expect_equal(tasks[[1]]$id_info$participant_id[[1]], "p2")
   expect_true(tasks[[1]]$overwrite)
+})
+
+test_that("two local workers return payloads over the selected loopback", {
+  cores <- parallel::detectCores(logical = TRUE)
+  skip_if(is.na(cores) || cores < 2L)
+  cl <- appusage_make_local_cluster(2L)
+  on.exit(parallel::stopCluster(cl), add = TRUE)
+  payload <- rep(as.raw(0:255), 128L)
+  echo <- function(x) {
+    list(pid = Sys.getpid(), master = grep("^MASTER=", commandArgs(TRUE), value = TRUE), x = x)
+  }
+  environment(echo) <- baseenv()
+  replies <- parallel::clusterCall(cl, echo, payload)
+  pids <- vapply(replies, `[[`, integer(1), "pid")
+  expect_length(unique(pids), 2L)
+  expect_false(Sys.getpid() %in% pids)
+  expect_true(all(vapply(replies, function(reply) identical(reply$x, payload), logical(1))))
+  if (identical(Sys.info()[["sysname"]], "Linux") &&
+      grepl("microsoft.*WSL2", Sys.info()[["release"]], ignore.case = TRUE)) {
+    expect_true(all(vapply(replies, function(reply) "MASTER=127.0.0.2" %in% reply$master, logical(1))))
+  }
+})
+
+test_that("check core limits apply to all file workers including override requests", {
+  for (flag in c("TRUE", "warn")) {
+    withr::local_envvar(c("_R_CHECK_LIMIT_CORES_" = flag))
+    first <- appusage_first_level_worker_decision(TRUE, 8L, letters[1:8], input = "lines",
+      worker_cap_override = TRUE, available_cores = 16L, memory_info = list())
+    expect_identical(first$requested_workers, 8L)
+    expect_identical(first$selected_workers, 2L)
+    expect_identical(first$cap_reason, "r_check_limit_cores")
+    expect_equal(suppressMessages(resolve_appusage_parallel_workers(TRUE, 8L,
+      available_cores = 1L)), 1L)
+    expect_equal(suppressMessages(resolve_appusage_parallel_workers(TRUE, 8L,
+      available_cores = 16L)), 2L)
+    cores <- parallel::detectCores(logical = TRUE)
+    actual_limit <- if (is.na(cores)) 1L else min(2L, cores)
+    expect_equal(validate_parallel_settings(TRUE, 8L), actual_limit)
+    expect_equal(appusage_second_level_worker_decision(TRUE, 8L)$selected_workers,
+      actual_limit)
+    expect_error(appusage_make_local_cluster(3L), "at most two")
+  }
 })
 
 test_that("first-level parallel mode preserves serial outputs and recovery columns", {
@@ -987,6 +1031,7 @@ test_that("first-level parallel core settings are capped", {
 })
 
 test_that("second-level worker cap logic is bounded and explicit", {
+  local_mocked_bindings(appusage_check_worker_limit = function(available = Inf) Inf)
   expect_equal(
     resolve_appusage_parallel_workers(
       parallel = TRUE,

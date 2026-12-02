@@ -65,17 +65,17 @@ interval boundaries.}
 An \code{appusage_second_level} list.
 }
 \description{
-Module 3 wrapper around \code{\link[=make_second_level_appusage]{make_second_level_appusage()}} and
+Single-source wrapper around \code{\link[=make_second_level_appusage]{make_second_level_appusage()}} and
 \code{\link[=write_second_level_appusage]{write_second_level_appusage()}}. Meta episode reconstruction is explicit and
 enabled by default in second-level meta processing.
 }
 \details{
-The successful result has \code{data} (typed event/episode/daily tables),
-\code{data_file} and \code{metadata_file}; paths are missing for in-memory execution.
-Unavailable grains are typed empty tables. In mixed auto mode, omitted meta
-options use native line episodes/daily totals and meta events. Explicit meta
-reconstruction requires selecting the meta component at first level.
-Durations and timestamps ending in \verb{_ms} are numeric milliseconds.
+The successful result has \code{data} (typed \code{event}, \code{episode}, and \code{daily}
+tables), \code{data_file}, and \code{metadata_file}; paths are missing for in-memory
+execution. Unavailable grains are typed empty tables. In mixed auto mode,
+omitted meta options use native line episodes/daily totals and meta events.
+Explicit meta reconstruction requires selecting the meta component at first
+level. Durations and timestamps ending in \verb{_ms} are numeric milliseconds.
 }
 \examples{
 data(appusage_demo)

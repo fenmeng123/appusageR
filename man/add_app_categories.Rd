@@ -38,7 +38,7 @@ then falls back to unambiguous exact app-name matches against
 Unique APK labels take precedence. Conflicting APK candidates are narrowed
 by exact name within that APK; unresolved conflicts remain pending. Name
 fallback is used only when APK lookup fails. \code{app_category_disposition}
-distinguishes dictionary matches, review states and operational residuals.
+distinguishes dictionary matches, review states, and operational residuals.
 The example supplies one explicit fictional teaching label; it leaves the
 bundled dictionary and the original scientific data unchanged.
 }

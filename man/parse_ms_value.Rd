@@ -17,8 +17,8 @@ Parses APP Usage millisecond fields, including \code{"T:"} prefixes and
 scientific notation such as \code{1.1447863E7}.
 }
 \details{
-Whitespace, commas and an initial \verb{T:} are removed before numeric parsing.
-Empty, missing and nonnumeric values become \code{NA_real_}. Values remain in
+Whitespace, commas, and an initial \verb{T:} are removed before numeric parsing.
+Empty, missing, and non-numeric values become \code{NA_real_}. Values remain in
 milliseconds; formatted duration labels are not interpreted as clock times.
 }
 \examples{

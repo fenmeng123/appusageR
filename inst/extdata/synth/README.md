@@ -27,15 +27,17 @@ The project directory contains 15 TXT uploads for 14 fictional sequence identiti
 | 113 | Artificial PNG signature with a TXT extension | Binary input failure; these bytes are not an actual image |
 | 114 | One interval lacks its end timestamp | Critical structural-quality input failure |
 
-The first five sources cover all seven weekdays and pass the existing day-QC
-criteria. The other five usable sources have too few nonempty days. Input failures
-have no proc-2 data and are not part of that QC denominator. QC passage does not
-make every scientific grain available: day/app exports remain daily-only.
+The first five sources cover all seven weekdays and pass the default day-QC
+criteria, whereas the other five usable sources have too few non-empty days.
+Input failures have no `proc-2` data and are excluded from that QC denominator.
+Passing QC does not make every scientific grain available: `day` and `app`
+exports remain daily-only.
 
-The six overlap offsets are `(0,10), (0,10), (0,6), (4,10), (3,7), (6,14)` seconds,
-with distinct fictional app identities. The mixed file retains configuration text
-containing a comma. Names and package identifiers are fictional and do not imply
-coverage by the bundled manual category dictionary.
+The six overlap offsets are `(0,10)`, `(0,10)`, `(0,6)`, `(4,10)`, `(3,7)`,
+and `(6,14)` seconds, using distinct fictional app identities. The mixed file
+retains configuration text containing a comma. All app names and package
+identifiers are fictional and do not imply coverage by the bundled manual
+category dictionary.
 
 ## Run the project and link the questionnaire
 
@@ -61,7 +63,7 @@ result$matched_self_report[, c("survey_id", "moSens_match_status",
 ```
 
 Alternatively, run `demo("synthetic-project", package = "appusageR", ask = FALSE)`.
-It leaves `demo_result` and `demo_output` available for inspection. The example
+It prints the results and then removes its temporary project. The example
 processes files within one project in parallel. Small inputs teach scheduling;
 worker startup can cost more than the work itself. Use `parallel = FALSE,
 n_cores = 1L` for a serial run. Memory-aware worker limits remain active.
@@ -78,21 +80,21 @@ date-time strings; one missing sleep response and a genuine zero are distinct.
 Self-report values were chosen independently of the logs.
 
 Expected linking results are **8 matched**, **5 unmatched_no_proc2**, and one each
-of **unmatched_filename**, **unmatched_sequence**, **unmatched_no_upload_filename**
+of **unmatched_filename**, **unmatched_sequence**, **unmatched_no_upload_filename**,
 and **unmatched**. All 17 rows remain in order. Sequence 108 deliberately lists
-the wrong export time; 201 references an absent file; 202 has no upload; 203
+the wrong export time; 201 references an absent file; 202 has no upload; and 203
 references 101's filename with the wrong sequence. `expected-links.csv` specifies
-each row. Sequence 109's resolution uses the package's existing export-type and
+each row. Sequence 109's resolution uses the package's default export-type and
 nearest-submission-time rules, not a study-specific reupload preference.
 
 ## Inspect individual formats
 
 `data(appusage_demo)` loads the standardized results for the ten successful
-sources, with their coverage/export metadata, this source inventory and the
-questionnaire. Inspect `appusage_demo$records$mixed_line_meta$data` for the three
-grains. `?appusage_demo` documents the object and its installed reproduction
-script. The remaining five sources stay in the inventory with their expected
-failure classes.
+sources, along with their coverage and export metadata, this source inventory,
+and the questionnaire. Inspect `appusage_demo$records$mixed_line_meta$data` for
+the three grains. `?appusage_demo` documents the object and its installed
+reproduction script. The remaining five sources stay in the inventory with their
+expected failure classes.
 
 ```r
 scenarios <- read.csv(file.path(input, "scenarios.csv"))
@@ -106,7 +108,7 @@ sum(second$data$daily$duration_ms) # 12600000
 ```
 
 For sequence 106, an explicit Oct 1–4 window gives an observed-day denominator
-of 2 and mean 150,000 ms. Explicitly treating the whole window as zero-filled
-gives a denominator of 4 and mean 75,000 ms. Both have numerator 300,000 ms.
-These are alternate audit denominators; they do not change the saved daily table
-or the default seven-day QC requirement.
+of 2 and a mean of 150,000 ms. Treating the whole window as zero-filled
+gives a denominator of 4 and a mean of 75,000 ms. Both views share the same
+300,000 ms numerator. These are alternate audit denominators; they do not alter
+the saved daily table or the default seven-day QC requirement.

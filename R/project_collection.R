@@ -19,15 +19,18 @@
 #'   caches whose implementation/configuration/identity evidence is insufficient.
 #'   Missing or damaged artifacts can still be repaired by the existing workflow.
 #' @return An `appusage_projects` object with project statuses, validation and
-#'   workflow times, paths, and compact stage records. Reordered calls revalidate
-#'   evidence and preserve previously checkpointed, unselected projects.
+#'   workflow times, paths, and compact stage records. `summary()` returns a
+#'   named list containing the project table, stage records, file worker count,
+#'   and project parallelism setting. `print()` displays the project statuses
+#'   and returns the original object invisibly.
 #' @details
 #' Use exact output directories in the registry; `batch_dir` must be separate
-#' from every raw/output directory. Registry rows are serial and `workers`
-#' controls file processing within each project. Inspect `projects$status`,
-#' `action` and delivery results before resuming. The bounded example selects
-#' one successful source from ProjectID `"009"`; additional registry rows use
-#' the same independently resumable contract.
+#' from every raw and output directory. Registry rows run serially, and
+#' `workers` controls file processing within each project. Inspect
+#' `projects$status`, `action`, and delivery results before resuming. The bounded
+#' example selects one successful source from ProjectID `"009"`; additional
+#' registry rows use the same independently resumable contract. Reordered calls
+#' revalidate evidence and preserve previously checkpointed, unselected projects.
 #' @seealso [appusage_demo], [appusage_synthetic_project], [appusage_configuration]
 #' @examples
 #' local({
@@ -258,7 +261,7 @@ appusage_collection_protected_sources <- function(report, first, project_dir) {
     return(if (length(artifacts)) "unidentified_scientific_artifacts" else character())
   }
   if (!nrow(report$tasks)) return(character())
-  # All-failure CSV summaries infer the wholly missing path column as logical.
+  # All-failure CSV summaries infer an all-missing path column as logical.
   # Normalize it for filesystem checks without changing the saved summary.
   data_files <- as.character(first[["data_file"]])
   existing_data <- file.exists(data_files)
@@ -392,7 +395,7 @@ summary.appusage_projects <- function(object, ...) {
 #' @rdname run_appusage_projects
 #' @export
 print.appusage_projects <- function(x, ...) {
-  cat("APP Usage project collection (serial projects,", x$source_workers, "file workers)\n")
+  cat("APP Usage project collection (serial projects,", x$source_workers, "file workers requested)\n")
   print(x$projects[c("project_id", "status", "n_sources", "elapsed_sec")])
   invisible(x)
 }

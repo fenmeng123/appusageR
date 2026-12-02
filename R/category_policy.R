@@ -1,9 +1,10 @@
 #' Configure optional app classification and manual-review priorities
 #'
-#' These thresholds prioritize dictionary maintenance; they never exclude users
-#' or change scientific QC. Residual labels are operational, not manual codes.
+#' These thresholds prioritize dictionary maintenance; they never exclude
+#' participants or alter scientific QC. Residual labels are operational rather
+#' than manual codes.
 #' @param share_threshold Maximum primary-file foreground share triggering review.
-#' @param prevalence_threshold Positive-foreground person prevalence triggering review.
+#' @param prevalence_threshold Positive-foreground participant prevalence triggering review.
 #' @param auto_other Assign the operational residual pair to measured low-priority unknowns.
 #' @param other_l1,other_l2 Labels used only for operational residual classification.
 #' @return A versioned `appusage_category_policy` list.

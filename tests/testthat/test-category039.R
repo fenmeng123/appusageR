@@ -160,7 +160,7 @@ test_that("flat category-only updates preserve science and resume by content", {
   hashes <- tools::md5sum(c(path, json))
   frozen_contract <- appusage_category_contract(category039_dictionary())
   # Mocking the loader changes the recursively collected implementation hash.
-  # Hold that already verified contract constant while proving no load occurs.
+  # Hold that already-verified contract constant while proving no load occurs.
   local_mocked_bindings(load_appusage_data_object = function(...) stop("Unexpected RDA load"),
     appusage_category_contract = function(...) frozen_contract)
   expect_identical(update_app_categories_cache(path, category039_dictionary(), progress = FALSE)$action, "reuse")
@@ -274,7 +274,7 @@ test_that("category transactions recover without scanning flat directories", {
   expect_identical(update_app_categories_cache(rda, category039_dictionary(), progress = FALSE)$action, "reuse")
 })
 
-category039_check_workers <- function(workers, copies) {
+category039_check_workers <- function(workers, copies, expected_workers = workers) {
   parent <- tempfile("category039-workers-"); dir.create(parent)
   on.exit(unlink(parent, recursive = TRUE), add = TRUE)
   first <- read_appusage_batch(test_path("fixtures", "line_sample.txt"), ids = "1",
@@ -289,7 +289,7 @@ category039_check_workers <- function(workers, copies) {
   original <- load_appusage_data_object(path)
   receipt <- update_app_categories_cache(paths, category039_dictionary(), parallel = TRUE,
     workers = workers, checkpoint_every = copies, progress = FALSE)
-  expect_equal(length(unique(receipt$worker_pid)), workers)
+  expect_equal(length(unique(receipt$worker_pid)), expected_workers)
   expect_true(all(receipt$worker_arch == R.version$arch))
   serial <- update_app_categories_cache(path, category039_dictionary(), progress = FALSE)
   expected <- load_appusage_data_object(path)
@@ -302,7 +302,10 @@ category039_check_workers <- function(workers, copies) {
 }
 
 test_that("two category workers preserve Unicode science and match serial categories", {
-  category039_check_workers(2L, 4L)
+  cores <- parallel::detectCores()
+  skip_if(is.na(cores) || cores < 2L)
+  withr::local_envvar(c("_R_CHECK_LIMIT_CORES_" = "TRUE"))
+  category039_check_workers(8L, 4L, expected_workers = 2L)
 })
 
 test_that("eight category workers produce the serial result and reuse unchanged pairs", {

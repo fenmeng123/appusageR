@@ -26,10 +26,11 @@ An \code{appusage_standardized} list suitable for \code{\link[=build_appusage_da
 }
 \description{
 This computational module retains native grains and meta inputs separately.
-It does not read/write files, reconstruct episodes, filter apps or perform QC.
+It does not read or write files, reconstruct episodes, filter apps, or perform
+QC.
 }
 \details{
-The return separates \code{event}, native \code{episode}, \code{native_daily} and
+The return value separates \code{event}, native \code{episode}, \code{native_daily}, and
 \code{meta_summary_daily}, with capability flags. Use \code{\link[=build_appusage_daily]{build_appusage_daily()}}
 for daily aggregation or \code{\link[=run_second_level_appusage]{run_second_level_appusage()}} for the composed
 second-level result.

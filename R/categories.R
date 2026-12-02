@@ -1,6 +1,6 @@
 #' Read a manual app category dictionary
 #'
-#' Reads and standardizes the user's manually coded app category dictionary.
+#' Reads and standardizes a manually coded app category dictionary.
 #' The dictionary must contain `App_UUID`, `App_Name`, `Level_1_Category`, and
 #' `Level_2_Category`. `App_UUID` is matched against APP Usage `package_name`.
 #'
@@ -17,13 +17,23 @@
 #' [add_app_categories()]. A supplied Excel file follows the same column contract.
 #' @seealso [appusage_demo], [appusage_synthetic_project], [appusage_configuration]
 #' @examples
-#' data(appusage_demo)
-#' dictionary <- read_app_category_dictionary()
-#' names(dictionary)
-#' classified <- add_app_categories(
-#'   appusage_demo$records$line_seven_days$data$daily, dictionary)
-#' # The org.example identities are fictional; inspect their actual match status.
-#' unique(classified[, c("package_name", "app_category_match_status")])
+#' local({
+#'   data(appusage_demo)
+#'   path <- tempfile(fileext = ".xlsx")
+#'   on.exit(unlink(path))
+#'   entry <- data.frame(App_UUID = "org.example.reader", App_Name = "Demo Reader",
+#'     Level_1_Category = "Education and Business",
+#'     Level_2_Category = "Books and Reference")
+#'   openxlsx::write.xlsx(entry, path)
+#'   dictionary <- read_app_category_dictionary(path)
+#'   daily <- appusage_demo$records$line_seven_days$data$daily
+#'   classified <- add_app_categories(daily, dictionary)
+#'   reader <- classified$package_name == entry$App_UUID
+#'   stopifnot(any(reader),
+#'     all(classified$Level_2_Category[reader] == entry$Level_2_Category))
+#'   fields <- c("package_name", "Level_2_Category", "app_category_match_status")
+#'   unique(classified[, fields])
+#' })
 #' @export
 read_app_category_dictionary <- function(path = NULL, sheet = 1, ...) {
   if (is.null(path)) return(standardize_category_dict(appusage_default_dictionary(),
@@ -64,7 +74,7 @@ read_app_category_dictionary <- function(path = NULL, sheet = 1, ...) {
 #' Unique APK labels take precedence. Conflicting APK candidates are narrowed
 #' by exact name within that APK; unresolved conflicts remain pending. Name
 #' fallback is used only when APK lookup fails. `app_category_disposition`
-#' distinguishes dictionary matches, review states and operational residuals.
+#' distinguishes dictionary matches, review states, and operational residuals.
 #' The example supplies one explicit fictional teaching label; it leaves the
 #' bundled dictionary and the original scientific data unchanged.
 #' @seealso [appusage_demo], [appusage_synthetic_project], [appusage_configuration]
@@ -155,9 +165,10 @@ appusage_add_categories_prepared <- function(data, dictionary, overwrite, policy
 #' @return Invisibly returns a tibble summary of category matching.
 #' @details
 #' Uses [update_app_categories_cache()] for paired updates and checkpoint
-#' recovery. Return rows include each path, action and outcome. With an identical
-#' dictionary/policy contract and intact pair, `resume = TRUE` reuses the result.
-#' Only classification and its related metadata/projections are refreshed.
+#' recovery. Return rows include each path, action, and outcome. With an
+#' identical dictionary/policy contract and intact pair, `resume = TRUE` reuses
+#' the result, refreshing only classification and its related metadata and
+#' projections.
 #' @seealso [appusage_demo], [appusage_synthetic_project], [appusage_configuration]
 #' @examples
 #' local({

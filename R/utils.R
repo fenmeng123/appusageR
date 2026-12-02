@@ -164,8 +164,8 @@ split_lines <- function(text) {
 #'
 #' @return Numeric vector.
 #' @details
-#' Whitespace, commas and an initial `T:` are removed before numeric parsing.
-#' Empty, missing and nonnumeric values become `NA_real_`. Values remain in
+#' Whitespace, commas, and an initial `T:` are removed before numeric parsing.
+#' Empty, missing, and non-numeric values become `NA_real_`. Values remain in
 #' milliseconds; formatted duration labels are not interpreted as clock times.
 #' @seealso [appusage_demo], [appusage_synthetic_project], [appusage_configuration]
 #' @examples

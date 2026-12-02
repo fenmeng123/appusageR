@@ -10,18 +10,19 @@ extract_uncoded_apps(x)
 \item{x}{Data frame or second-level data list after \code{\link[=add_app_categories]{add_app_categories()}}.}
 }
 \value{
-A tibble of de-duplicated uncoded app rows.
+A tibble of deduplicated uncoded app rows.
 }
 \description{
-Module 5 helper for dictionary maintenance. It reports rows where either
-category column is missing and does not infer or assign categories.
+Dictionary-maintenance helper that reports rows where either category column
+is missing without inferring or assigning categories.
 }
 \details{
 Identities are deduplicated across available grains. Duration and \code{n_rows}
-come from one canonical usage table, rather than summing event, episode and
-daily representations. \code{ALL} rows are excluded. Missing or unusable duration
-is \code{NA}, not zero. For population denominators and manual-review priorities
-use \code{\link[=profile_uncoded_apps]{profile_uncoded_apps()}} with an explicit primary-source/person manifest.
+come from one canonical usage table rather than summing event, episode, and
+daily representations. \code{ALL} rows are excluded, and missing or unusable
+durations are \code{NA} rather than zero. For population denominators and
+manual-review priorities, use \code{\link[=profile_uncoded_apps]{profile_uncoded_apps()}} with an explicit
+primary-source and participant manifest.
 }
 \examples{
 data(appusage_demo)

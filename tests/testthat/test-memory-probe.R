@@ -47,6 +47,7 @@ test_that("serial worker selection needs no host-memory subprocess", {
 })
 
 test_that("parallel worker decisions always refresh memory and retain low-memory caps", {
+  local_mocked_bindings(appusage_check_worker_limit = function(available = Inf) Inf)
   calls <- 0L
   local_mocked_bindings(appusage_detect_memory_info = function() {
     calls <<- calls + 1L

@@ -867,6 +867,11 @@ appusage_first_level_worker_decision <- function(parallel,
     cap_reason <- risk$cap_reason
   }
 
+  check_limit <- appusage_check_worker_limit()
+  if (selected > check_limit) {
+    selected <- check_limit
+    cap_reason <- "r_check_limit_cores"
+  }
   selected <- max(1L, as.integer(selected))
   appusage_worker_decision_record(
     requested_workers = requested,

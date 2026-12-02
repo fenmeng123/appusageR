@@ -8,7 +8,7 @@
 #' @param input One of `"file"`, `"text"`, or `"lines"`.
 #' @param participant_id Optional participant identifier.
 #' @param source_file Optional source-file label.
-#' @param tz Time zone. Reserved for API consistency with later parsers.
+#' @param tz Time zone. Reserved for API consistency across parsers.
 #' @param encoding Source encoding.
 #' @param strict If `TRUE`, malformed input raises an error.
 #'

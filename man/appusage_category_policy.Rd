@@ -15,7 +15,7 @@ appusage_category_policy(
 \arguments{
 \item{share_threshold}{Maximum primary-file foreground share triggering review.}
 
-\item{prevalence_threshold}{Positive-foreground person prevalence triggering review.}
+\item{prevalence_threshold}{Positive-foreground participant prevalence triggering review.}
 
 \item{auto_other}{Assign the operational residual pair to measured low-priority unknowns.}
 
@@ -25,8 +25,9 @@ appusage_category_policy(
 A versioned \code{appusage_category_policy} list.
 }
 \description{
-These thresholds prioritize dictionary maintenance; they never exclude users
-or change scientific QC. Residual labels are operational, not manual codes.
+These thresholds prioritize dictionary maintenance; they never exclude
+participants or alter scientific QC. Residual labels are operational rather
+than manual codes.
 }
 \examples{
 data(appusage_demo)

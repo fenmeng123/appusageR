@@ -27,10 +27,10 @@
 #'
 #' @return Invisibly returns the refreshed second-level analytic summary tibble.
 #' @details
-#' The return keeps source execution status, coverage `pass_qc` and
-#' grain-specific `analysis_eligible_*` fields separate. Coverage/source QC
-#' belongs to proc-2 JSON. If changed duration thresholds own saved anomaly
-#' fields, those fields are synchronized from proc-1 before metadata publication.
+#' The return keeps source execution status, coverage `pass_qc`, and
+#' grain-specific `analysis_eligible_*` fields separate. Coverage and source QC
+#' belong to `proc-2` JSON. If changed duration thresholds affect saved anomaly
+#' fields, those fields are recomputed from `proc-1` before metadata publication.
 #' See [assess_appusage_qc()] for the in-memory computation.
 #' @seealso [appusage_demo], [appusage_synthetic_project]
 #' @examples

@@ -19,14 +19,14 @@
 #'
 #' - `parse$type`: Content selection: `auto`, `line`, `meta`, `day`, `app`, or `legacy`. Auto retains supported mixed line/meta blocks; legacy selects one component.
 #' - `parse$input`: `file`, `text`, or `lines`. Project/cache workflows use file inputs; text/lines are useful with the in-memory readers.
-#' - `parse$encoding`: Automatic decoding or a nonempty source-encoding name, e.g. `"UTF-8"`.
+#' - `parse$encoding`: Automatic decoding or a non-empty source-encoding name, e.g. `"UTF-8"`.
 #' - `parse$parser_strict`: Logical: malformed parser structures produce an error condition. Batch continuation is controlled separately by `execution$strict`.
 #' - `time$tz`: Valid timezone used for timestamp-derived dates and midnight boundaries.
 #'
 #' @section Reconstruction and daily tables:
 #' Numeric durations are milliseconds. Event-type vectors contain Android
 #' UsageEvents codes. Numeric configuration values must be finite and
-#' nonnegative; scalar settings accept one value.
+#' non-negative; scalar settings accept one value.
 #'
 #' | Setting | Default |
 #' |---|---|
@@ -80,7 +80,7 @@
 #' | `qc$meta_diff_ratio` | `0.20` |
 #'
 #' - `qc$enabled`: Logical: execute routine source QC.
-#' - `qc$require_all_weekdays`: Logical: require Monday through Sunday among nonempty dates.
+#' - `qc$require_all_weekdays`: Logical: require Monday through Sunday among non-empty dates.
 #' - `qc$min_nonempty_days`: Minimum count of days with positive valid use.
 #' - `qc$use_all_apps_row`: Logical: use the exported ALL total for daily QC instead of summing application rows.
 #' - `qc$drop_likely_total_all_rows`: Logical: omit likely multi-day ALL totals from daily QC.
@@ -107,7 +107,7 @@
 #'
 #' - `category$enabled`: Logical: attach category labels.
 #' - `category$dictionary`: Bundled dictionary; alternatively a dictionary data frame or Excel path.
-#' - `category$overwrite`: Logical: replace existing nonmissing category values.
+#' - `category$overwrite`: Logical: replace existing non-missing category values.
 #' - `category$policy`: Validated classification/review policy from its constructor.
 #' - `category$profile`: Optional frozen result of `profile_uncoded_apps()`.
 #' - `category$manifest`: Optional explicit source/person/observation/primary-source manifest for profiling.
@@ -124,17 +124,18 @@
 #' | `other_l1` | `"Others"` |
 #' | `other_l2` | `"Unclassified"` |
 #'
-#' - `share_threshold`: Proportion from 0 to 1 inclusive; a person's maximum primary-file foreground share at or above this value triggers review.
-#' - `prevalence_threshold`: Proportion from 0 to 1 inclusive; positive-foreground person prevalence at or above this value triggers review.
+#' - `share_threshold`: Proportion from 0 to 1 inclusive; a participant's maximum primary-file foreground share at or above this value triggers review.
+#' - `prevalence_threshold`: Proportion from 0 to 1 inclusive; positive-foreground participant prevalence at or above this value triggers review.
 #' - `auto_other`: Logical: assign the residual pair to measurable unknown apps below both thresholds.
-#' - `other_l1`: Nonempty character residual L1 label.
-#' - `other_l2`: Nonempty character residual L2 label.
+#' - `other_l1`: Non-empty character residual L1 label.
+#' - `other_l2`: Non-empty character residual L2 label.
 #'
-#' Thresholds use inclusive OR logic. The fixed policy uses a person's maximum
-#' share across primary observations and positive-foreground presence across
-#' people. Missing metrics remain pending. A manifest identifies primary files,
-#' shared observations and people explicitly; file counts are not person counts.
-#' Dictionary matches and residual assignments are reported separately.
+#' Thresholds use inclusive OR logic. The fixed policy uses a participant's
+#' maximum share across primary observations and positive-foreground presence
+#' across participants. Missing metrics remain pending. A manifest identifies
+#' primary files, shared observations, and participants explicitly; file counts
+#' are not participant counts. Dictionary matches and residual assignments are
+#' reported separately.
 #'
 #' @section Questionnaire matching:
 #' Matching preserves every questionnaire row. Column-name settings are
@@ -190,11 +191,13 @@
 #' - `execution$source_verification`: `content` checks source content; `metadata` uses source size/mtime; `cache_only` uses saved caches without raw-source comparison.
 #'
 #' Planning with `verify = "metadata"` is a metadata preview. Use
-#' [validate_appusage_project()] with `verify = "content"` for content delivery
+#' [validate_appusage_project()] with `verify = "content"` for content validation
 #' checks. An invalid upstream cache in cache-only mode is blocked rather than
-#' reparsed. In lower-level batch APIs the worker argument is `n_cores`;
+#' reparsed. In lower-level batch APIs, the worker argument is `n_cores`;
 #' [run_appusage_projects()] uses `workers` (default eight) while executing
-#' projects serially. The examples use one worker; the installed
+#' projects serially. When R enables its check-time core limit, all file
+#' stages use at most two workers, including requests with a cap override.
+#' The examples use one worker; the installed
 #' `demo("synthetic-project", package = "appusageR")` demonstrates parallel work.
 #'
 #' @section Configuration and stage ownership:

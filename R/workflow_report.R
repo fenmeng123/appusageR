@@ -78,8 +78,8 @@ appusage_plan_artifacts <- function(tasks, verification) {
 #' Inspect an APP Usage plan or completed workflow without file access
 #'
 #' These methods use only the object's stored compact tables. They never read
-#' sources, load scientific payloads or repair outputs. QC execution success,
-#' coverage screening and grain-specific analysis eligibility are separate.
+#' sources, load scientific payloads, or repair outputs. QC execution success,
+#' coverage screening, and grain-specific analysis eligibility are separate.
 #' @param object,x An APP Usage plan or workflow result.
 #' @param ... Reserved for method compatibility.
 #' @return Summary methods return a list of compact tables. Print methods return

@@ -45,7 +45,7 @@ appusage_date_from_datetime_validated <- function(x = NULL, ms = NULL, tz) {
   if (inherits(x, "POSIXlt")) {
     day <- as.Date(format(x, "%Y-%m-%d", tz = tz), format = "%Y-%m-%d")
     # R versions differ in whether formatted Inf survives as a Date.
-    # A nonfinite value has no calendar date, for either POSIX input class.
+    # A non-finite value has no calendar date, for either POSIX input class.
     day[!is.finite(day)] <- as.Date(NA_character_)
     return(day)
   }
