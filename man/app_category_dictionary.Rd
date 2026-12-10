@@ -18,7 +18,8 @@ This legacy column name does not represent a participant UUID.}
 \source{
 Corrected \code{apptyp_dictionary_v261013.xlsx}, \code{Sheet1},
 approved 2026-10-12, plus the maintainer-approved independent-review snapshot
-extension of 2026-10-19. Historical date-form identifiers remain provenance
+extension of 2026-10-19 and the subsequent row-level functional reviews through 2.0.4.
+Historical date-form identifiers remain provenance
 aliases. The installed \file{DICTIONARY_VERSIONING.md} defines the independent
 major/minor/patch policy: existing-identity fixes, new identities, and taxonomy
 changes have separate increment levels. Version metadata does not add columns.
@@ -27,10 +28,9 @@ changes have separate increment levels. Version metadata does not add columns.
 app_category_dictionary
 }
 \description{
-Dictionary 2.0.0 (formerly v261019) combines the corrected v1.0.0
-(formerly v261013) manual dictionary
-with maintainer-approved high- and medium-confidence app labels and provisional
-residual assignments. Dictionary versions are independent of package versions.
+Dictionary 2.0.4 updates functional labels for existing app identities in
+dictionary 2.0.3. Dictionary versions are independent
+of package versions.
 }
 \details{
 The taxonomy is informed by Uses and Gratifications theory and classifies app
@@ -39,17 +39,18 @@ not a third coded level or an observation of an individual user's motives.
 
 The first 11,849 rows preserve v1.0.0 values, order, missing repaired names,
 and duplicate identities. The extension contains 16,239 saved name/alias rows
-for 14,118 additional app identities. The maintainer approved 726
-high-confidence and 1,199 medium-confidence functional labels from the
-independently reviewed 6,052-identity snapshot. The remaining 12,193
-identities receive \code{Others / Unclassified}, including low-confidence,
-untrusted, and unreviewed identities. These provisional residuals do not
-establish low usage or an app function and do not constitute a fifteenth
-validated functional category; they can be replaced in a later dictionary
-snapshot.
+for 14,118 additional app identities. Dictionary 2.0.0 assigned functional
+labels to 1,925 of them. Dictionary 2.0.1 subsequently classified 2,786
+name and alias rows, and dictionary 2.0.2 classified a further 449.
+Dictionary 2.0.3 classified 21 additional rows across 19 package keys.
+Dictionary 2.0.4 classifies 527 additional rows across 373 package keys.
+All rows have functional labels for 350 of those 373 keys.
+The provisional pair covers 9,036 identities (9,811 rows).
+Residual labels record pending classification.
 
-No conflicting normalized package mappings are introduced. App names can
-still be ambiguous, and the matching functions retain their existing conflict
+30 reused package keys carry different mappings for documented names.
+Exact names distinguish those records. A missing or unrecognized name
+leaves the package pending under the matcher's existing conflict
 abstention. Evidence, confidence ratings, review IDs, and usage statistics
 are deliberately excluded from the five-column public dataset. This
 extension does not constitute new reliability or validity evidence for the

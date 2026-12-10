@@ -25,9 +25,12 @@ must never be overwritten under the same version.
 |---|---|---|
 | v1.0.0 | v261013 | Corrected manual dictionary: 11,849 rows, 14 L1 / 31 L2 functional labels |
 | 2.0.0 | v261019 | 28,088 rows; adds the operational Others / Unclassified pair and the maintainer-approved identity extension |
+| 2.0.1 | — | Assigns functional labels to 2,786 existing rows across 2,402 keys. The provisional pair covers 9,794 identities (10,808 rows). |
+| 2.0.2 | — | Assigns functional labels to 449 existing rows across 391 keys. The provisional pair covers 9,405 identities (10,359 rows). |
+| 2.0.3 | — | Assigns functional labels to 21 existing rows across 19 keys. The provisional pair covers 9,386 identities (10,338 rows). |
+| 2.0.4 | — | Assigns functional labels to 527 existing rows across 373 keys. The provisional pair covers 9,036 identities (9,811 rows). |
 
-Earlier package snapshots recorded this same release as `v2.0.0`, while new
-snapshots store `2.0.0`. Legacy date identifiers remain as aliases in
+The v261019 release was first recorded as `v2.0.0` and later as `2.0.0`. Legacy date identifiers remain as aliases in
 provenance and historical filenames. Relabeling v261019 as 2.0.0 changes only
 the version metadata; its values, types, order, column names, and missingness
 are identical. `v261012` remains a historical pre-v1.0.0 snapshot without a
