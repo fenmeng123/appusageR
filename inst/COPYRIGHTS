@@ -1,6 +1,6 @@
 Bundled manual app category dictionary
 
-The app_category_dictionary dataset, version 2.1.0, is
+The app_category_dictionary dataset, version 2.1.4, is
 distributed under the GNU General Public License, version 3 (GPL-3), as specified
 in the package DESCRIPTION. The maintainer has confirmed authority
 to license this dictionary for public redistribution under GPL-3.
@@ -17,7 +17,7 @@ Original source: apptyp_dictionary_v261013.xlsx, Sheet1 (approved 2026-10-12).
 SHA-256: 8c31b300bcff529bdb40935056167f7f6b1a1b68f1b3b9356306d65f80529d21.
 This author-approved update resolves 61 package-key conflicts from v261012.
 The original v261013 release is now v1.0.0, with its historical suffix retained
-in source provenance. All 11,849 original rows remain unchanged. The 2.0.0
+in source provenance. The 11,849 original rows retain their order. The 2.0.0
 extension appends name and alias records for 14,118 additional app identities.
 The maintainer approved 726 independently reviewed high-confidence labels and
 1,199 medium-confidence labels. In that release, the remaining 12,193 identities received
@@ -29,7 +29,14 @@ name and alias rows across 2,402 package keys. Version 2.0.2 classifies a furthe
 21 rows across 19 package keys. Version 2.0.4 classifies a further
 527 rows across 373 package keys. Version 2.0.5 classifies a further
 1,017 rows across 883 package keys. Version 2.1.0 classifies a further
-2,101 rows across 1,955 package keys. The mappings are redistributed under GPL-3.
+2,101 rows across 1,955 package keys. Version 2.1.1 assigns labels to 75 existing
+rows across 38 package keys after review and maintainer decisions.
+In version 2.1.2 the maintainer approved corrections to three category pairs
+and two repaired names within the original 11,849 rows. Version 2.1.3 corrects
+the repaired name and category pair of the OnePlus hotspot settings component.
+In version 2.1.4 the maintainer approved one replacement and three removals
+of repaired names and assigned three functional category pairs.
+The mappings are redistributed under GPL-3.
 Dictionary versions are independent of the appusageR software version (see
 DICTIONARY_VERSIONING.md), and supporting evidence and usage statistics are
 kept outside the public five-column dataset.

@@ -31,6 +31,10 @@ must never be overwritten under the same version.
 | 2.0.4 | — | Assigns functional labels to 527 existing rows across 373 keys. The provisional pair covers 9,036 identities (9,811 rows). |
 | 2.0.5 | — | Assigns functional labels to 1,017 existing rows across 883 keys. The provisional pair covers 8,155 identities (8,794 rows). |
 | 2.1.0 | — | The maintainer designated 2.1.0 to mark completion of primary review for 5,739 existing rows. The set of app identities and the taxonomy are unchanged. Assigns functional labels to 2,101 existing rows across 1,955 keys. The provisional pair covers 6,208 identities (6,693 rows). |
+| 2.1.1 | — | Assigns functional labels to 75 existing rows across 38 keys. Nine rows passed further review, four follow package-specific decisions, and 62 carry forward the sole functional pair for an exact name and its package-only entry. The provisional pair covers 6,170 identities (6,618 rows). |
+| 2.1.2 | — | Corrects the functional category pairs for three existing entries and the repaired names of two of them. Original names, package keys, taxonomy and the 6,618 provisional rows are unchanged. |
+| 2.1.3 | — | Corrects the repaired name and category pair of the OnePlus Wi-Fi hotspot settings component. A name-only query for the OnePlus community now returns Social Networks. |
+| 2.1.4 | — | Replaces one repaired name, clears three unverified repaired names and applies three category pairs chosen by the maintainer. Resolves seven differences between package and name-only lookups without changing matching rules. |
 
 The v261019 release was first recorded as `v2.0.0` and later as `2.0.0`. Legacy date identifiers remain as aliases in
 provenance and historical filenames. Relabeling v261019 as 2.0.0 changes only

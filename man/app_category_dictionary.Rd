@@ -18,7 +18,7 @@ This legacy column name does not represent a participant UUID.}
 \source{
 Corrected \code{apptyp_dictionary_v261013.xlsx}, \code{Sheet1},
 approved 2026-10-12, plus the maintainer-approved independent-review snapshot
-extension of 2026-10-19 and the subsequent row-level functional reviews through 2.1.0.
+extension of 2026-10-19 and the subsequent row-level functional reviews through 2.1.4.
 Historical date-form identifiers remain provenance
 aliases. The installed \file{DICTIONARY_VERSIONING.md} defines the independent
 major/minor/patch policy: existing-identity fixes, new identities, and taxonomy
@@ -28,29 +28,40 @@ changes have separate increment levels. Version metadata does not add columns.
 app_category_dictionary
 }
 \description{
-Dictionary 2.1.0 updates functional labels for existing app identities in
-dictionary 2.0.5. Dictionary versions are independent
-of package versions.
+Dictionary 2.1.4 updates four repaired names and three functional category
+pairs in dictionary 2.1.3. Dictionary versions are independent of package
+versions.
 }
 \details{
 The taxonomy is informed by Uses and Gratifications theory and classifies app
 functions. Its broad theoretical orientations are nonexclusive interpretations,
 not a third coded level or an observation of an individual user's motives.
 
-The first 11,849 rows preserve v1.0.0 values, order, missing repaired names,
-and duplicate identities. The extension contains 16,239 saved name/alias rows
+The first 11,849 rows retain the original names, package keys and row order
+of v1.0.0. The extension contains 16,239 saved name and alias rows
 for 14,118 additional app identities. Dictionary 2.0.0 assigned functional
 labels to 1,925 of them. Dictionary 2.0.1 subsequently classified 2,786
 name and alias rows, and dictionary 2.0.2 classified a further 449.
 Dictionary 2.0.3 classified 21 additional rows across 19 package keys.
 Dictionary 2.0.4 classified 527 additional rows across 373 package keys.
 Dictionary 2.0.5 classified 1,017 additional rows across 883 package keys.
-Dictionary 2.1.0 classifies 2,101 additional rows across 1,955 package keys.
-All rows have functional labels for 1,947 of those 1,955 keys.
-The provisional pair covers 6,208 identities (6,693 rows).
+Dictionary 2.1.0 classified 2,101 additional rows across 1,955 package keys.
+Dictionary 2.1.1 classified 75 additional rows across 38 package keys.
+Nine rows passed further review and four followed package-specific decisions.
+For 31 apps with only one functional category pair across exact name
+matches, the maintainer carried that pair forward to the named entry and
+its package-only entry. These assignments do not verify product identity.
+Dictionary 2.1.2 corrected three entries in the original 11,849 rows.
+Dictionary 2.1.3 distinguished OnePlus hotspot settings from the community
+app when only the display name was available.
+Dictionary 2.1.4 replaces one repaired name, clears three unverified
+repaired names and applies three category pairs chosen by the maintainer.
+These changes resolve seven differences between package and name-only
+matches. Ambiguous names still require a package key for disambiguation.
+The provisional pair covers 6,170 identities (6,618 rows).
 Residual labels record pending classification.
 
-40 reused package keys carry different mappings for documented names.
+38 reused package keys carry different mappings for documented names.
 Exact names distinguish those records. A missing or unrecognized name
 leaves the package pending under the matcher's existing conflict
 abstention. Evidence, confidence ratings, review IDs, and usage statistics
