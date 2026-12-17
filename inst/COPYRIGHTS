@@ -1,6 +1,6 @@
 Bundled manual app category dictionary
 
-The app_category_dictionary dataset, version 2.0.4, is
+The app_category_dictionary dataset, version 2.1.0, is
 distributed under the GNU General Public License, version 3 (GPL-3), as specified
 in the package DESCRIPTION. The maintainer has confirmed authority
 to license this dictionary for public redistribution under GPL-3.
@@ -27,7 +27,9 @@ validation evidence. Version 2.0.1 assigns functional labels to 2,786 existing
 name and alias rows across 2,402 package keys. Version 2.0.2 classifies a further
 449 rows across 391 package keys. Version 2.0.3 classifies a further
 21 rows across 19 package keys. Version 2.0.4 classifies a further
-527 rows across 373 package keys. The mappings are redistributed under GPL-3.
+527 rows across 373 package keys. Version 2.0.5 classifies a further
+1,017 rows across 883 package keys. Version 2.1.0 classifies a further
+2,101 rows across 1,955 package keys. The mappings are redistributed under GPL-3.
 Dictionary versions are independent of the appusageR software version (see
 DICTIONARY_VERSIONING.md), and supporting evidence and usage statistics are
 kept outside the public five-column dataset.

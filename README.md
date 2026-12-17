@@ -2,7 +2,7 @@
 
 [![CRAN: under review](https://img.shields.io/badge/CRAN-under%20review-a66a19)](https://r-hub.github.io/cransays/articles/dashboard.html)
 [![GitHub package version](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/fenmeng123/appusageR/main/DESCRIPTION&search=%5EVersion%3A%20%28%5CS%2B%29&replace=%241&flags=m&label=GitHub&color=0969da)](https://github.com/fenmeng123/appusageR/blob/main/DESCRIPTION)
-[![App dictionary: 2.0.4](https://img.shields.io/badge/App%20dictionary-2.0.4-087e75)](inst/DICTIONARY_VERSIONING.md#version-ledger)
+[![App dictionary: 2.1.0](https://img.shields.io/badge/App%20dictionary-2.1.0-087e75)](inst/DICTIONARY_VERSIONING.md#version-ledger)
 [![Scientific schema: 0.3.5](https://img.shields.io/badge/Scientific%20schema-0.3.5-7755a1)](R/provenance.R#L1-L3)
 
 appusageR turns Android text exports from APP Usage / Screen Time into structured
@@ -94,13 +94,13 @@ checks required outputs and diagnosed source failures.
 
 ## Manual application dictionary
 
-The bundled `app_category_dictionary` **2.0.4** contains **28,088 rows** and five
+The bundled `app_category_dictionary` **2.1.0** contains **28,088 rows** and five
 character columns: `App_Name`, `App_Name_Repaired`, `App_UUID`, `Level_1_Category`
 and `Level_2_Category`. It has 14 functional L1 categories, 31 functional L2
 categories, and the provisional pair `Others / Unclassified`.
 
-Version 2.0.4 covers 28,088 app entries, counting each dictionary row as one
-entry. Of these, 9,811 still carry the provisional label pair
+Version 2.1.0 covers 28,088 app entries, counting each dictionary row as one
+entry. Of these, 6,693 still carry the provisional label pair
 `Others / Unclassified`. Future dictionary updates will replace these
 provisional labels with functional categories as the remaining entries are reviewed.
 

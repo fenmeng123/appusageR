@@ -1,7 +1,7 @@
 #' Two-level app category dictionary with provisional residual labels
 #'
-#' Dictionary 2.0.4 updates functional labels for existing app identities in
-#' dictionary 2.0.3. Dictionary versions are independent
+#' Dictionary 2.1.0 updates functional labels for existing app identities in
+#' dictionary 2.0.5. Dictionary versions are independent
 #' of package versions.
 #'
 #' @format A base data frame with 28,088 rows and five character columns:
@@ -24,12 +24,14 @@
 #' labels to 1,925 of them. Dictionary 2.0.1 subsequently classified 2,786
 #' name and alias rows, and dictionary 2.0.2 classified a further 449.
 #' Dictionary 2.0.3 classified 21 additional rows across 19 package keys.
-#' Dictionary 2.0.4 classifies 527 additional rows across 373 package keys.
-#' All rows have functional labels for 350 of those 373 keys.
-#' The provisional pair covers 9,036 identities (9,811 rows).
+#' Dictionary 2.0.4 classified 527 additional rows across 373 package keys.
+#' Dictionary 2.0.5 classified 1,017 additional rows across 883 package keys.
+#' Dictionary 2.1.0 classifies 2,101 additional rows across 1,955 package keys.
+#' All rows have functional labels for 1,947 of those 1,955 keys.
+#' The provisional pair covers 6,208 identities (6,693 rows).
 #' Residual labels record pending classification.
 #'
-#' 30 reused package keys carry different mappings for documented names.
+#' 40 reused package keys carry different mappings for documented names.
 #' Exact names distinguish those records. A missing or unrecognized name
 #' leaves the package pending under the matcher's existing conflict
 #' abstention. Evidence, confidence ratings, review IDs, and usage statistics
@@ -47,7 +49,7 @@
 #' version. See the installed \file{COPYRIGHTS} file for dictionary attribution.
 #' @source Corrected \code{apptyp_dictionary_v261013.xlsx}, \code{Sheet1},
 #' approved 2026-10-12, plus the maintainer-approved independent-review snapshot
-#' extension of 2026-10-19 and the subsequent row-level functional reviews through 2.0.4.
+#' extension of 2026-10-19 and the subsequent row-level functional reviews through 2.1.0.
 #' Historical date-form identifiers remain provenance
 #' aliases. The installed \file{DICTIONARY_VERSIONING.md} defines the independent
 #' major/minor/patch policy: existing-identity fixes, new identities, and taxonomy
