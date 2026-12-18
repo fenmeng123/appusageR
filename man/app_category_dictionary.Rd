@@ -3,7 +3,7 @@
 \docType{data}
 \name{app_category_dictionary}
 \alias{app_category_dictionary}
-\title{Two-level app category dictionary with provisional residual labels}
+\title{Two-level app category dictionary with unresolved app identities}
 \format{
 A base data frame with 28,088 rows and five character columns:
 \describe{
@@ -11,14 +11,14 @@ A base data frame with 28,088 rows and five character columns:
 \item{App_Name_Repaired}{Manually repaired app display name; may be missing.}
 \item{App_UUID}{Source app identity, matched against Android package names.
 This legacy column name does not represent a participant UUID.}
-\item{Level_1_Category}{One of 14 functional categories, or \code{Others}.}
+\item{Level_1_Category}{One of 14 parent categories.}
 \item{Level_2_Category}{One of 31 functional categories, or \code{Unclassified}.}
 }
 }
 \source{
 Corrected \code{apptyp_dictionary_v261013.xlsx}, \code{Sheet1},
 approved 2026-10-12, plus the maintainer-approved independent-review snapshot
-extension of 2026-10-19 and the subsequent row-level functional reviews through 2.1.4.
+extension of 2026-10-19 and the subsequent row-level functional reviews through 2.2.0.
 Historical date-form identifiers remain provenance
 aliases. The installed \file{DICTIONARY_VERSIONING.md} defines the independent
 major/minor/patch policy: existing-identity fixes, new identities, and taxonomy
@@ -28,8 +28,8 @@ changes have separate increment levels. Version metadata does not add columns.
 app_category_dictionary
 }
 \description{
-Dictionary 2.1.4 updates four repaired names and three functional category
-pairs in dictionary 2.1.3. Dictionary versions are independent of package
+The review for dictionary 2.2.0 covered all 6,618 entries that carried
+the provisional pair in 2.1.4. The dictionary and package have separate
 versions.
 }
 \details{
@@ -54,14 +54,21 @@ its package-only entry. These assignments do not verify product identity.
 Dictionary 2.1.2 corrected three entries in the original 11,849 rows.
 Dictionary 2.1.3 distinguished OnePlus hotspot settings from the community
 app when only the display name was available.
-Dictionary 2.1.4 replaces one repaired name, clears three unverified
-repaired names and applies three category pairs chosen by the maintainer.
-These changes resolve seven differences between package and name-only
+Dictionary 2.1.4 replaced one repaired name, cleared three unverified
+repaired names and applied three category pairs chosen by the maintainer.
+These changes resolved seven differences between package and name-only
 matches. Ambiguous names still require a package key for disambiguation.
-The provisional pair covers 6,170 identities (6,618 rows).
-Residual labels record pending classification.
 
-38 reused package keys carry different mappings for documented names.
+Dictionary 2.2.0 assigned functional labels to 2,140 more rows. The other
+4,478 rows across 4,204 package keys retain \code{Unclassified} after two
+rounds of identity review. Its parent is now \code{Utilities and Tools}.
+Exclude this pair when counting identified tool use. A match to this
+pair records an unresolved identity. Missing and conflicting matches
+retain their own match statuses.
+The release also corrects 202 existing functional mappings. It revises 7
+repaired names.
+
+18 reused package keys carry different mappings for documented names.
 Exact names distinguish those records. A missing or unrecognized name
 leaves the package pending under the matcher's existing conflict
 abstention. Evidence, confidence ratings, review IDs, and usage statistics

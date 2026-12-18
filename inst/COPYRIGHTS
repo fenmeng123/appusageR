@@ -1,6 +1,6 @@
 Bundled manual app category dictionary
 
-The app_category_dictionary dataset, version 2.1.4, is
+The app_category_dictionary dataset, version 2.2.0, is
 distributed under the GNU General Public License, version 3 (GPL-3), as specified
 in the package DESCRIPTION. The maintainer has confirmed authority
 to license this dictionary for public redistribution under GPL-3.
@@ -36,6 +36,11 @@ and two repaired names within the original 11,849 rows. Version 2.1.3 corrects
 the repaired name and category pair of the OnePlus hotspot settings component.
 In version 2.1.4 the maintainer approved one replacement and three removals
 of repaired names and assigned three functional category pairs.
+The maintainer authorized automated review of the 6,618 remaining entries
+for version 2.2.0. The review identified functions for 2,140 rows. The other
+4,478 carry Utilities and Tools / Unclassified after two rounds of identity
+review. The release also corrects 202 existing functional mappings. It
+revises 7 repaired names.
 The mappings are redistributed under GPL-3.
 Dictionary versions are independent of the appusageR software version (see
 DICTIONARY_VERSIONING.md), and supporting evidence and usage statistics are

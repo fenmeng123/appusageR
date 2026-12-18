@@ -5,22 +5,22 @@ test_that("bundled dictionary exposes its approved version and raw identity cont
   provenance <- attr(dict, "dictionary_provenance")
   expect_identical(class(dict), "data.frame")
   expect_true(all(vapply(dict, is.character, logical(1))))
-  expect_identical(provenance$dictionary_version, "2.1.4")
+  expect_identical(provenance$dictionary_version, "2.2.0")
   expect_identical(dictionary_metadata(read_app_category_dictionary())$dictionary_version,
                    provenance$dictionary_version)
-  expect_identical(provenance$parent_mapping_version, "2.1.3")
-  expect_identical(provenance$parent_release_review$dictionary_version, "2.1.3")
+  expect_identical(provenance$parent_mapping_version, "2.1.4")
+  expect_identical(provenance$parent_release_review$dictionary_version, "2.1.4")
   expect_identical(provenance$base_release_review$legacy_dictionary_version, "v261019")
   expect_identical(provenance$legacy_parent_mapping_version, "v261019")
   expect_identical(provenance$redistribution_license, "GPL-3")
   expect_identical(nrow(dict), 28088L)
   expect_identical(names(dict), c("App_Name", "App_Name_Repaired", "App_UUID",
                                  "Level_1_Category", "Level_2_Category"))
-  expect_identical(sum(is.na(dict$App_Name_Repaired[seq_len(11849L)])), 10997L)
+  expect_identical(sum(is.na(dict$App_Name_Repaired[seq_len(11849L)])), 11003L)
   expect_identical(dict$App_UUID[[11844]], "com.perol.\u5b89    \u5168    \u670d    \u52a1    ")
 })
 
-test_that("bundled extension keeps provisional residuals separate from functional claims", {
+test_that("unresolved identities remain distinct from identified tools", {
   env <- new.env(parent = emptyenv())
   utils::data("app_category_dictionary", package = "appusageR", envir = env)
   dict <- env$app_category_dictionary
@@ -28,21 +28,30 @@ test_that("bundled extension keeps provisional residuals separate from functiona
   expect_identical(provenance$approved_high_confidence_identities, 1360L)
   expect_identical(provenance$approved_medium_confidence_identities, 6555L)
   expect_identical(provenance$maintainer_assigned_functional_identities, 33L)
-  expect_identical(provenance$user_assigned_residual_identities, 6170L)
-  expect_identical(provenance$reclassified_rows_this_release, 3L)
-  expect_identical(provenance$reclassified_identities_this_release, 3L)
-  expect_identical(provenance$repaired_names_this_release, 4L)
-  expect_identical(provenance$cleared_repaired_names_this_release, 3L)
-  expect_identical(provenance$reviewed_residual_rows_this_release, 0L)
+  expect_identical(provenance$user_assigned_residual_identities, 4204L)
+  expect_identical(provenance$remaining_residual_rows, 4478L)
+  expect_identical(provenance$reclassified_rows_this_release, 2140L)
+  expect_identical(provenance$reclassified_identities_this_release, 1971L)
+  expect_identical(provenance$fully_reclassified_identities_this_release, 1966L)
+  expect_identical(provenance$corrected_functional_rows_this_release, 202L)
+  expect_identical(provenance$repaired_names_this_release, 7L)
+  expect_identical(provenance$cleared_repaired_names_this_release, 6L)
+  expect_identical(provenance$reviewed_residual_rows_this_release, 6618L)
   expect_identical(provenance$functional_level_1_count, 14L)
   expect_identical(provenance$functional_level_2_count, 31L)
-  residual <- dict$Level_1_Category == "Others"
-  expect_identical(sum(residual), 6618L)
-  expect_true(all(dict$Level_2_Category[residual] == "Unclassified"))
+  residual <- dict$Level_2_Category == "Unclassified"
+  expect_identical(sum(residual), 4478L)
+  expect_false(any(dict$Level_1_Category == "Others"))
+  expect_identical(provenance$residual_level_1, "Utilities and Tools")
+  expect_true(all(dict$Level_1_Category[residual] == provenance$residual_level_1))
+  expect_identical(length(unique(dict$Level_1_Category)), 14L)
+  expect_identical(length(unique(dict$Level_2_Category[!residual])), 31L)
+  expect_identical(length(unique(tolower(trimws(dict$App_UUID[residual])))), 4204L)
   app <- dict[which(residual)[[1L]], , drop = FALSE]
   out <- add_app_categories(data.frame(package_name = app$App_UUID,
                                      app_name = app$App_Name), dict)
-  expect_identical(out$Level_1_Category, "Others")
+  expect_identical(out$app_category_match_status, "matched")
+  expect_identical(out$Level_1_Category, "Utilities and Tools")
   expect_identical(out$Level_2_Category, "Unclassified")
 })
 
@@ -137,8 +146,15 @@ test_that("bundled labels implement author overrides and have consistent parents
   utils::data("app_category_dictionary", package = "appusageR", envir = env)
   dict <- env$app_category_dictionary
   prepared <- as_app_category_dictionary(dict)
-  expect_identical(attr(prepared, "app_category_diagnostics")$n_app_uuid_conflicts, 38L)
-  expected_reused <- c("com.cangerspkyq.crsq", "com.dualspace.multispace.android", "com.fingersoft.hcr2.cn.noncmcc.honor", "com.freeme.secureguard", "com.funny.syzs", "com.gaqiujun.moment", "com.gf.mkcncn.hwyad.honor", "com.github.tvbox.osc", "com.glkj.lhcx.oppo.nearme.gamecenter", "com.hihonor.recordassistant", "com.hswl.cargo_owner.cargo_owner", "com.htwoplayers.srjjc.honor", "com.jigongbao.jgbapp", "com.kaiyu.guangying", "com.leiting.dragonraider.apia", "com.mapp", "com.mdz.dotask", "com.national.farminfo.check", "com.netease.lglr_1", "com.netease.lrs.honor", "com.oplus.rom", "com.oppo.usagedump", "com.outfit7.mytalkingtom2.honor", "com.plantsvszombies3.mengxing.honor", "com.qileyx.ddz.honor", "com.samsung.android.onetouch", "com.supercell.clashofclans.ewan.m4399", "com.szxinlianyun.yunjx.dagge", "com.tomato.tv", "com.tuyoo.doudizhu.android3d.honor", "com.unitytechnologies.com.unity.template.urpblank", "com.westingware.jzjx.student", "com.xiaomi.joyose", "com.yhhy.whrhx.honor", "com.yjgame.fistfight.huawei", "com.yunkun.yksd", "com.zengame.zjscmj.honor", "com.zhezhi.yuduo")
+  expect_identical(attr(prepared, "app_category_diagnostics")$n_app_uuid_conflicts, 18L)
+  expected_reused <- c(
+    "com.ashe.game", "com.bz.jzapp", "com.example.myapplication", "com.funny.syzs",
+    "com.hihonor.recordassistant", "com.hswl.cargo_owner.cargo_owner", "com.hyc", "com.mapp",
+    "com.netease.skz", "com.oppo.usagedump", "com.samsung.android.onetouch",
+    "com.szxinlianyun.yunjx.dagge", "com.unitytechnologies.com.unity.template.urpblank",
+    "com.westingware.jzjx.student", "com.xiaomi.joyose", "com.yueg.mfpthpk",
+    "com.yulore.framework", "com.yunkun.yksd"
+  )
   expect_setequal(names(attr(prepared, "app_category_candidates")), expected_reused)
   unknown <- add_app_categories(data.frame(package_name = expected_reused,
     app_name = NA_character_), prepared)

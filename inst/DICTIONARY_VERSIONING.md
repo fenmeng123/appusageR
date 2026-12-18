@@ -5,7 +5,7 @@ of the appusageR software version and scientific output schema.
 
 | Increment | Trigger | Example |
 |---|---|---|
-| PATCH | Classify existing Others / Unclassified identities; correct existing labels; clean, merge, normalize or adjust rows without introducing a new app identity or changing the taxonomy | 2.0.1 -> 2.0.2 |
+| PATCH | Classify unresolved entries, correct labels or revise rows without introducing a new app identity or changing the taxonomy | 2.0.1 -> 2.0.2 |
 | MINOR | Add one or more app identities never represented in the dictionary, keeping the taxonomy unchanged | 2.0.1 -> 2.1.0 |
 | MAJOR | Change the classification framework, label vocabulary, category definitions or L1/L2 parent relationships; this includes adding Others / Unclassified | 1.0.0 -> 2.0.0 |
 
@@ -14,7 +14,7 @@ reset PATCH to zero on MINOR, and reset both MINOR and PATCH to zero on MAJOR.
 Thus, 2.2.0 is the next minor release after 2.1.x, rather than a skipped increment
 from 2.0.1. Adding an alias row for an already represented identity is a PATCH,
 whereas adding a genuinely new app is a MINOR even if its initial label is
-Others / Unclassified. Changing an app's assignment among existing category
+Unclassified. Changing an app's assignment among existing category
 pairs is a PATCH; changing what the categories mean or how they relate is a
 MAJOR. Dataset cleanup must not erase source provenance, and a released snapshot
 must never be overwritten under the same version.
@@ -35,6 +35,15 @@ must never be overwritten under the same version.
 | 2.1.2 | — | Corrects the functional category pairs for three existing entries and the repaired names of two of them. Original names, package keys, taxonomy and the 6,618 provisional rows are unchanged. |
 | 2.1.3 | — | Corrects the repaired name and category pair of the OnePlus Wi-Fi hotspot settings component. A name-only query for the OnePlus community now returns Social Networks. |
 | 2.1.4 | — | Replaces one repaired name, clears three unverified repaired names and applies three category pairs chosen by the maintainer. Resolves seven differences between package and name-only lookups without changing matching rules. |
+| 2.2.0 | — | Reviewed 6,618 existing rows from 2.1.4. Assigned functional labels to 2,140 rows and moved the remaining 4,478 to Utilities and Tools / Unclassified. The release also corrects 202 existing functional mappings. It revises 7 repaired names. |
+
+The maintainer designated 2.2.0 as a review milestone. This one-time
+exception changes the parent of `Unclassified` without adding app identities.
+It preserves all 14 functional L1 categories and 31 functional L2 categories.
+Identity remained unresolved after two rounds for the 4,478 entries marked
+`Unclassified`. Exclude these entries when counting identified tool use.
+A dictionary match to this pair differs from a failed match and from
+the `Others / Unclassified` fallback in the default category policy.
 
 The v261019 release was first recorded as `v2.0.0` and later as `2.0.0`. Legacy date identifiers remain as aliases in
 provenance and historical filenames. Relabeling v261019 as 2.0.0 changes only

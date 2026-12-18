@@ -31,10 +31,14 @@ table(classified$daily$app_category_disposition)
 stopifnot(identical(classified$daily$duration_ms, record$daily$duration_ms))
 ```
 
-The public dictionary contains five character columns. Its `Others / Unclassified`
-rows are provisional classifications: matching that pair does not represent a
-functional label or evidence of low usage. By contrast, a runtime residual
-assigned through a measured priority profile carries its own disposition.
+The bundled dictionary has five character columns. In version 2.2.0, 4,478
+entries carry `Utilities and Tools / Unclassified` because two rounds of review
+could not confirm the app's identity. A hit on one of these entries has match
+status `matched`. Exclude these entries when measuring use of identified tools.
+
+The default profile policy uses `Others / Unclassified` for eligible apps
+whose measured usage falls below both priority thresholds. A dictionary
+match alone tells you nothing about how often someone used an app.
 
 ## Resolve candidates within a package
 
@@ -111,26 +115,32 @@ Missing measurements and alternate-only identities represent insufficient
 measurement data, not observed zero use. Automatic residual assignment requires
 adequate measurements that fall below both thresholds. In this
 single-participant example, every positively observed unknown app has 100%
-prevalence, so no automatic residual is assigned. To inspect a provisional
-dictionary residual without altering the priority rule, use an explicit teaching
-row:
+prevalence, so no automatic residual is assigned.
+
+## Count unresolved dictionary matches
+
+In a copy of the teaching dictionary, give Demo Music the same label pair
+that the bundled dictionary uses for unresolved identities. Both apps match
+the dictionary, but only Demo Reader has an identified function.
 
 ```{r residual}
-provisional <- dictionary[1:2, ]
-provisional$Level_1_Category[2L] <- "Others"
-provisional$Level_2_Category[2L] <- "Unclassified"
-labels <- add_app_categories(record, provisional)$daily
-is_residual <- labels$Level_1_Category == "Others" & labels$Level_2_Category == "Unclassified"
-data.frame(measure = c("functional dictionary rows", "provisional dictionary rows"),
-           n = c(sum(!is_residual), sum(is_residual)), denominator = nrow(labels))
-stopifnot(sum(is_residual) == 7L, sum(!is_residual) == 7L)
+example_dict <- dictionary[1:2, ]
+example_dict$Level_1_Category[2L] <- "Utilities and Tools"
+example_dict$Level_2_Category[2L] <- "Unclassified"
+labels <- add_app_categories(record, example_dict)$daily
+matched <- labels$app_category_match_status == "matched"
+unresolved <- matched & labels$Level_1_Category == "Utilities and Tools" &
+  labels$Level_2_Category == "Unclassified"
+functional <- matched & labels$Level_2_Category != "Unclassified"
+data.frame(measure = c("identified function", "unresolved identity"),
+           n = c(sum(functional), sum(unresolved)), denominator = nrow(labels))
+stopifnot(all(matched), sum(functional) == 7L, sum(unresolved) == 7L)
 ```
 
-Report functional matches, provisional or automatic residuals, priority review,
-conflicts, and insufficient measurement data separately. Keep the denominator
-explicit: the table above counts 14 daily rows, whereas the profile counts two
-app identities and one participant. Approved additions belong in a versioned
-dictionary, and a subsequent update can replace provisional residual labels.
+The table counts 14 daily rows. The profile above counts two app identities
+and one participant. Report identified functions, unresolved dictionary
+matches, automatic residuals, priority review, conflicts and insufficient
+measurements separately.
 
 ## First-time classification and independent cache updates
 
