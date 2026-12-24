@@ -2,7 +2,7 @@
 
 [![CRAN: under review](https://img.shields.io/badge/CRAN-under%20review-a66a19)](https://r-hub.github.io/cransays/articles/dashboard.html)
 [![GitHub package version](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/fenmeng123/appusageR/main/DESCRIPTION&search=%5EVersion%3A%20%28%5CS%2B%29&replace=%241&flags=m&label=GitHub&color=0969da)](https://github.com/fenmeng123/appusageR/blob/main/DESCRIPTION)
-[![App dictionary: 2.2.0](https://img.shields.io/badge/App%20dictionary-2.2.0-087e75)](inst/DICTIONARY_VERSIONING.md#version-ledger)
+[![App dictionary: 2.2.2](https://img.shields.io/badge/App%20dictionary-2.2.2-087e75)](inst/DICTIONARY_VERSIONING.md#version-ledger)
 [![Scientific schema: 0.3.5](https://img.shields.io/badge/Scientific%20schema-0.3.5-7755a1)](R/provenance.R#L1-L3)
 
 appusageR turns Android text exports from APP Usage / Screen Time into structured
@@ -94,9 +94,9 @@ checks required outputs and diagnosed source failures.
 
 ## Manual application dictionary
 
-The bundled `app_category_dictionary` **2.2.0** covers **28,088 app entries**,
-counting each row once. Of these, **4,478** still carry the label
-`Utilities and Tools / Unclassified` after two rounds of identity review.
+The bundled `app_category_dictionary` **2.2.2** covers **28,088 app entries**,
+counting each row once. Of these, **3,259** still carry the label
+`Utilities and Tools / Unclassified` after further review.
 Future updates will replace these labels as better evidence becomes available.
 Exclude `Unclassified` when measuring use of identified tools.
 

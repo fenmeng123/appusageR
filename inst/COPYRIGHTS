@@ -1,6 +1,6 @@
 Bundled manual app category dictionary
 
-The app_category_dictionary dataset, version 2.2.0, is
+The app_category_dictionary dataset, version 2.2.2, is
 distributed under the GNU General Public License, version 3 (GPL-3), as specified
 in the package DESCRIPTION. The maintainer has confirmed authority
 to license this dictionary for public redistribution under GPL-3.
@@ -38,9 +38,15 @@ In version 2.1.4 the maintainer approved one replacement and three removals
 of repaired names and assigned three functional category pairs.
 The maintainer authorized automated review of the 6,618 remaining entries
 for version 2.2.0. The review identified functions for 2,140 rows. The other
-4,478 carry Utilities and Tools / Unclassified after two rounds of identity
-review. The release also corrects 202 existing functional mappings. It
-revises 7 repaired names.
+4,478 carried Utilities and Tools / Unclassified after two rounds of identity
+review. The release also corrected 202 functional mappings and revised 7
+repaired names.
+
+The follow-up review for version 2.2.1 assigned functional labels to 1,192
+of those 4,478 entries and corrected 3 of the 1,210 existing labels reviewed.
+Version 2.2.2 assigned functional labels to a further 27 entries across
+26 package keys. The remaining 3,259 entries retain the provisional pair
+Utilities and Tools / Unclassified.
 The mappings are redistributed under GPL-3.
 Dictionary versions are independent of the appusageR software version (see
 DICTIONARY_VERSIONING.md), and supporting evidence and usage statistics are

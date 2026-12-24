@@ -1,7 +1,7 @@
 #' Two-level app category dictionary with unresolved app identities
 #'
-#' The review for dictionary 2.2.0 covered all 6,618 entries that carried
-#' the provisional pair in 2.1.4. The dictionary and package have separate
+#' Dictionary 2.2.2 assigns functional labels to 27 of the 3,286 entries
+#' that were unresolved in 2.2.1. The dictionary and package have separate
 #' versions.
 #'
 #' @format A base data frame with 28,088 rows and five character columns:
@@ -40,16 +40,19 @@
 #' These changes resolved seven differences between package and name-only
 #' matches. Ambiguous names still require a package key for disambiguation.
 #'
-#' Dictionary 2.2.0 assigned functional labels to 2,140 more rows. The other
-#' 4,478 rows across 4,204 package keys retain \code{Unclassified} after two
-#' rounds of identity review. Its parent is now \code{Utilities and Tools}.
+#' Dictionary 2.2.0 assigned functional labels to 2,140 more rows and moved
+#' \code{Unclassified} to \code{Utilities and Tools}. It also corrected 202
+#' existing functional mappings and revised 7 repaired names.
+#'
+#' Dictionary 2.2.1 assigned functional labels to 1,192 more rows and
+#' corrected three existing labels. Dictionary 2.2.2 classified a further
+#' 27 rows across 26 package keys. The remaining 3,259 rows across 3,099
+#' package keys retain \code{Utilities and Tools / Unclassified}.
 #' Exclude this pair when counting identified tool use. A match to this
 #' pair records an unresolved identity. Missing and conflicting matches
 #' retain their own match statuses.
-#' The release also corrects 202 existing functional mappings. It revises 7
-#' repaired names.
 #'
-#' 18 reused package keys carry different mappings for documented names.
+#' 15 reused package keys carry different mappings for documented names.
 #' Exact names distinguish those records. A missing or unrecognized name
 #' leaves the package pending under the matcher's existing conflict
 #' abstention. Evidence, confidence ratings, review IDs, and usage statistics
@@ -67,7 +70,7 @@
 #' version. See the installed \file{COPYRIGHTS} file for dictionary attribution.
 #' @source Corrected \code{apptyp_dictionary_v261013.xlsx}, \code{Sheet1},
 #' approved 2026-10-12, plus the maintainer-approved independent-review snapshot
-#' extension of 2026-10-19 and the subsequent row-level functional reviews through 2.2.0.
+#' extension of 2026-10-19 and the subsequent row-level functional reviews through 2.2.2.
 #' Historical date-form identifiers remain provenance
 #' aliases. The installed \file{DICTIONARY_VERSIONING.md} defines the independent
 #' major/minor/patch policy: existing-identity fixes, new identities, and taxonomy

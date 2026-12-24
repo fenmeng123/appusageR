@@ -31,10 +31,10 @@ table(classified$daily$app_category_disposition)
 stopifnot(identical(classified$daily$duration_ms, record$daily$duration_ms))
 ```
 
-The bundled dictionary has five character columns. In version 2.2.0, 4,478
-entries carry `Utilities and Tools / Unclassified` because two rounds of review
-could not confirm the app's identity. A hit on one of these entries has match
-status `matched`. Exclude these entries when measuring use of identified tools.
+The bundled dictionary has five character columns. In version 2.2.2, 3,259
+entries carry `Utilities and Tools / Unclassified` because the app's identity
+or function remains unresolved. A hit on one of these entries has match status
+`matched`. Exclude these entries when measuring use of identified tools.
 
 The default profile policy uses `Others / Unclassified` for eligible apps
 whose measured usage falls below both priority thresholds. A dictionary
