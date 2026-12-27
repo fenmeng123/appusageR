@@ -38,11 +38,18 @@ must never be overwritten under the same version.
 | 2.2.0 | — | Reviewed 6,618 existing rows from 2.1.4. Assigned functional labels to 2,140 rows and moved the remaining 4,478 to Utilities and Tools / Unclassified. The release also corrects 202 existing functional mappings. It revises 7 repaired names. |
 | 2.2.1 | — | Assigned functional labels to 1,192 of the 4,478 unresolved rows and corrected 3 of the 1,210 existing labels reviewed. App identities, names and the taxonomy are unchanged. |
 | 2.2.2 | — | Assigned functional labels to 27 of the 3,286 unresolved rows across 26 package keys. The dictionary retains all 28,088 entries and the same taxonomy. |
+| 2.2.3 | — | Assigned functional labels to 42 entries across 40 package keys and corrected 36 existing labels. All names, package keys and taxonomy definitions are unchanged. |
+| 2.2.4 | — | Assigned functional labels to 87 previously unresolved entries across 49 package keys. The taxonomy and all app identifiers are unchanged. |
+| 2.2.5 | — | Assigned functional labels to 61 previously unresolved entries across 30 package keys. Names, package keys and taxonomy definitions are unchanged. |
+| 2.2.6 | — | Assigned functional labels to 78 previously unresolved entries across 70 package keys. App names, package keys and taxonomy definitions are unchanged. |
+| 2.2.7 | — | Assigned functional labels to 45 previously unresolved entries across 35 package keys. Names, package keys and taxonomy definitions are unchanged. |
+| 2.2.8 | — | Assigned functional labels to 313 previously unresolved entries across 313 package keys. Names, package keys and taxonomy definitions are unchanged. |
+| 2.2.9 | — | Assigned functional labels to 166 previously unresolved entries across 166 package keys. Names, package keys and taxonomy definitions are unchanged. |
 
 The maintainer designated 2.2.0 as a review milestone. This one-time
 exception changes the parent of `Unclassified` without adding app identities.
 It preserves all 14 functional L1 categories and 31 functional L2 categories.
-In 2.2.2, the identity or function of 3,259 entries across 3,099 package keys
+In 2.2.9, the identity or function of 2,467 entries across 2,396 package keys
 remains unresolved. Exclude `Unclassified` when counting identified tool use.
 A dictionary match to this pair differs from a failed match and from
 the `Others / Unclassified` fallback in the default category policy.

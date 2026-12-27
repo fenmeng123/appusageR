@@ -1,8 +1,7 @@
 #' Two-level app category dictionary with unresolved app identities
 #'
-#' Dictionary 2.2.2 assigns functional labels to 27 of the 3,286 entries
-#' that were unresolved in 2.2.1. The dictionary and package have separate
-#' versions.
+#' Dictionary 2.2.9 assigns functional labels to 166 previously unresolved
+#' entries. The dictionary and package have separate versions.
 #'
 #' @format A base data frame with 28,088 rows and five character columns:
 #' \describe{
@@ -46,7 +45,15 @@
 #'
 #' Dictionary 2.2.1 assigned functional labels to 1,192 more rows and
 #' corrected three existing labels. Dictionary 2.2.2 classified a further
-#' 27 rows across 26 package keys. The remaining 3,259 rows across 3,099
+#' 27 rows across 26 package keys. Dictionary 2.2.3 classified 42 more
+#' rows across 40 package keys and corrected 36 existing labels.
+#' Dictionary 2.2.4 classified a further 87 rows across 49 package keys.
+#' Dictionary 2.2.5 classified 61 more rows across 30 package keys.
+#' Dictionary 2.2.6 classified 78 rows across 70 package keys.
+#' Dictionary 2.2.7 classified 45 rows across 35 package keys.
+#' Dictionary 2.2.8 classified 313 rows across 313 package keys.
+#' Dictionary 2.2.9 classified 166 rows across 166 package keys.
+#' The remaining 2,467 rows across 2,396
 #' package keys retain \code{Utilities and Tools / Unclassified}.
 #' Exclude this pair when counting identified tool use. A match to this
 #' pair records an unresolved identity. Missing and conflicting matches
@@ -70,7 +77,7 @@
 #' version. See the installed \file{COPYRIGHTS} file for dictionary attribution.
 #' @source Corrected \code{apptyp_dictionary_v261013.xlsx}, \code{Sheet1},
 #' approved 2026-10-12, plus the maintainer-approved independent-review snapshot
-#' extension of 2026-10-19 and the subsequent row-level functional reviews through 2.2.2.
+#' extension of 2026-10-19 and the subsequent row-level functional reviews through 2.2.9.
 #' Historical date-form identifiers remain provenance
 #' aliases. The installed \file{DICTIONARY_VERSIONING.md} defines the independent
 #' major/minor/patch policy: existing-identity fixes, new identities, and taxonomy
